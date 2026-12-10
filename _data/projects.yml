@@ -1,6 +1,7 @@
 # ------------------------------------------------------------
 #  Recent projects shown on the homepage (in this order).
 #  image: path under assets/img/projects/ (about 4:3, cropped tight; shown uncropped)
+#  video: optional looping teaser clip (mp4, muted autoplay); image is then its poster
 #  image_bg: optional background colour around the image (default white), e.g. "#000"
 #  tags:  short keywords shown as chips
 #  links: any of project / paper / arxiv / code / demo / video
@@ -9,6 +10,7 @@
 - title: Field-PIC
   subtitle: Point Cloud In-Context Learning via Field Transfer
   image: /assets/img/projects/field-pic.jpg
+  video: /assets/img/projects/field-pic.mp4
   venue: arXiv 2026
   description: >-
     Recasts point cloud in-context learning as pointwise field transfer: prompt and query
@@ -23,6 +25,7 @@
 - title: MotifFlow
   subtitle: Training-Free, Self-Contained Style Transfer from Color to Motif in Rectified Flow Transformers
   image: /assets/img/projects/motifflow.jpg
+  video: /assets/img/projects/motifflow.mp4
   venue: arXiv 2026
   description: >-
     Training-free style transfer in rectified flow transformers, with a single guidance
@@ -36,6 +39,7 @@
 - title: SV-DRR
   subtitle: High-Fidelity Novel View X-Ray Synthesis Using Diffusion Model
   image: /assets/img/projects/sv-drr.jpg
+  video: /assets/img/projects/sv-drr.mp4
   image_bg: "#000"
   venue: MICCAI 2025
   description: >-

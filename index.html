@@ -62,7 +62,11 @@ layout: default
     {%- assign main = p.links.project | default: p.links.paper | default: p.links.code %}
     <article class="project">
       <a class="project-media" href="{{ main }}"{% if p.image_bg %} style="background:{{ p.image_bg }}"{% endif %} tabindex="-1" aria-hidden="true">
+        {%- if p.video %}
+        <video src="{{ p.video | relative_url }}" poster="{{ p.image | relative_url }}" autoplay muted loop playsinline preload="metadata"></video>
+        {%- else %}
         <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
+        {%- endif %}
       </a>
       <div class="project-body">
         <div class="project-meta"><span class="badge badge-hl">{{ p.venue }}</span></div>

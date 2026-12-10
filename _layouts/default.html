@@ -31,6 +31,12 @@
       setTimeout(function () { b.textContent = "Copy"; }, 1500);
     });
   });
+  // Respect reduced-motion: show the poster frame instead of looping teasers.
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("video[autoplay]").forEach(function (v) {
+      v.removeAttribute("autoplay"); v.pause();
+    });
+  }
 </script>
 </body>
 </html>

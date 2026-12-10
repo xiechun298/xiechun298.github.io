@@ -157,7 +157,7 @@ h2 {
   position: relative; display: block; min-height: 260px;
   background: #fff; border-right: 1px solid var(--line); overflow: hidden;
 }
-.project-media img {
+.project-media img, .project-media video {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; object-position: center;
 }
