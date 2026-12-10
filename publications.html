@@ -6,13 +6,13 @@ description: Full publication list of Chun Xie (University of Tsukuba).
 ---
 {%- assign pubs = site.data.publications -%}
 {%- assign present = pubs | map: "type" | uniq -%}
-{%- assign order = "conference,journal,preprint,workshop,domestic,other" | split: "," -%}
+{%- assign order = "journal,conference,preprint,domestic,thesis,other" | split: "," -%}
 {%- assign types = "" | split: "" -%}
 {%- for t in order %}{% if present contains t %}{% assign types = types | push: t %}{% endif %}{% endfor -%}
 
 <section class="section page-head">
   <h1>Publications</h1>
-  <p class="muted">{{ pubs.size }} papers · newest first.
+  <p class="muted">{{ pubs.size }} publications · newest first.
     {%- for l in site.links %}{% if l.icon == "scholar" %} See also <a href="{{ l.url }}">Google Scholar</a>.{% endif %}{% endfor %}
   </p>
   {%- if types.size > 1 %}
@@ -25,15 +25,7 @@ description: Full publication list of Chun Xie (University of Tsukuba).
   {%- endif %}
 </section>
 
-{%- assign by_year = pubs | group_by: "year" | sort: "name" | reverse %}
-{%- for g in by_year %}
-<section class="year-group">
-  <h2 class="year">{{ g.name }}</h2>
-  <ol class="pubs">
-    {%- for pub in g.items %}{% include pub.html pub=pub %}{% endfor %}
-  </ol>
-</section>
-{%- endfor %}
+{% include pub-list.html pubs=pubs years=true %}
 
 <script>
   document.querySelectorAll(".filter").forEach(function (btn) {

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Render publications newest first (year, then month).
+  include.pubs: list of entries; include.years: true -> year headings (Publications page)
+{%- endcomment -%}
+{%- assign by_year = include.pubs | group_by: "year" | sort: "name" | reverse -%}
+{%- unless include.years %}<ol class="pubs">{% endunless -%}
+{%- for g in by_year %}
+  {%- assign items = g.items | sort: "month", "first" | reverse -%}
+  {%- if include.years %}
+<section class="year-group">
+  <h2 class="year">{{ g.name }}</h2>
+  <ol class="pubs">
+  {%- endif %}
+  {%- for pub in items %}{% include pub.html pub=pub %}{% endfor %}
+  {%- if include.years %}
+  </ol>
+</section>
+  {%- endif %}
+{%- endfor %}
+{%- unless include.years %}</ol>{% endunless -%}

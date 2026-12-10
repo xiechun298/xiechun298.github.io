@@ -79,11 +79,8 @@ layout: default
 
 <section id="publications" class="section">
   <h2>Selected Publications</h2>
-  <ol class="pubs">
-    {%- for pub in site.data.publications %}
-      {%- if pub.selected %}{% include pub.html pub=pub %}{% endif %}
-    {%- endfor %}
-  </ol>
+  {%- assign selected = site.data.publications | where: "selected", true %}
+  {% include pub-list.html pubs=selected %}
   <p class="more"><a href="{{ '/publications/' | relative_url }}">Full publication list {% include icon.html name="arrow" %}</a></p>
 </section>
 

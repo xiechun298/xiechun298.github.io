@@ -1,25 +1,51 @@
+{%- comment -%}
+  One publication in IEEE reference style:
+  A. Author, B. Author, and C. Author, “Title,” in Proc. Venue, vol. X, Art. no. Y, Mon. Year, pp. a–b, doi: ….
+{%- endcomment -%}
 {%- assign p = include.pub -%}
-{%- assign me = site.author.name -%}
-{%- assign me_bold = "<strong>" | append: me | append: "</strong>" -%}
+{%- assign months = "Jan.,Feb.,Mar.,Apr.,May,Jun.,Jul.,Aug.,Sep.,Oct.,Nov.,Dec." | split: "," -%}
+{%- assign aliases = site.author.name_aliases | default: empty -%}
+
+{%- capture authors -%}
+  {%- for a in p.authors -%}
+    {%- if a == site.author.name or aliases contains a -%}{%- capture nm %}<strong>{{ a }}</strong>{% endcapture -%}{%- else -%}{%- assign nm = a -%}{%- endif -%}
+    {%- if forloop.first -%}{{ nm }}{%- elsif forloop.last -%}{%- if forloop.length > 2 -%},{%- endif %} and {{ nm }}{%- else -%}, {{ nm }}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign mi = p.month | minus: 1 -%}
+{%- capture date -%}{%- if p.month -%}{{ months[mi] }} {% endif -%}{{ p.year }}{%- endcapture -%}
+{%- capture pages -%}{%- if p.pages -%}{%- assign pg = p.pages | append: "" -%}{%- if pg contains "–" or pg contains "-" -%}pp. {{ pg | replace: "-", "–" }}{%- else -%}p. {{ pg }}{%- endif -%}{%- endif -%}{%- endcapture -%}
+{%- capture doi -%}{%- if p.doi -%}doi: <a href="https://doi.org/{{ p.doi }}">{{ p.doi }}</a>{%- endif -%}{%- endcapture -%}
+
+{%- assign primary = p.links.project | default: p.links.paper | default: p.links.arxiv | default: p.links.pdf -%}
+{%- assign last_char = p.title | slice: -1 -%}
+{%- capture title -%}“{% if primary %}<a class="pub-title" href="{{ primary }}">{{ p.title }}</a>{% else %}<span class="pub-title">{{ p.title }}</span>{% endif %}{% unless last_char == "?" or last_char == "!" %},{% endunless %}”{%- endcapture -%}
+
+{%- capture details -%}
+  {%- case p.type -%}
+  {%- when "journal" -%}
+    <em>{{ p.venue }}</em>{% if p.volume %}, vol. {{ p.volume }}{% endif %}{% if p.number %}, no. {{ p.number }}{% endif %}{% if p.article %}, Art. no. {{ p.article }}{% endif %}{% if pages != "" %}, {{ pages }}{% endif %}, {{ date }}{% if doi != "" %}, {{ doi }}{% endif %}
+  {%- when "conference" or "domestic" or "workshop" -%}
+    in <em>{{ p.venue }}</em>{% if p.volume %}, vol. {{ p.volume }}{% endif %}{% if p.article %}, Art. no. {{ p.article }}{% endif %}, {{ date }}{% if pages != "" %}, {{ pages }}{% endif %}{% if doi != "" %}, {{ doi }}{% endif %}
+  {%- else -%}
+    {% if p.venue %}<em>{{ p.venue }}</em>, {% endif %}{{ date }}{% if doi != "" %}, {{ doi }}{% endif %}
+  {%- endcase -%}
+{%- endcapture -%}
+
 <li class="pub" data-type="{{ p.type }}">
   <div class="pub-badge-col">
     <span class="badge{% if p.highlight %} badge-hl{% endif %}">{% if p.short %}{{ p.short }}{% else %}{{ p.type | capitalize }}{% endif %}</span>
   </div>
   <div class="pub-body">
-    {%- assign primary = p.links.project | default: p.links.paper | default: p.links.arxiv %}
-    <p class="pub-title">{% if primary %}<a href="{{ primary }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
-    {%- assign authors_html = p.authors | replace: me, me_bold %}
-    {%- for alias in site.author.name_aliases %}
-      {%- assign alias_bold = "<strong>" | append: alias | append: "</strong>" %}
-      {%- assign authors_html = authors_html | replace: alias, alias_bold %}
-    {%- endfor %}
-    <p class="pub-authors">{{ authors_html }}</p>
-    <p class="pub-venue">{% if p.venue and p.venue != "" %}<em>{{ p.venue }}</em>, {% endif %}{{ p.year }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</p>
+    <p class="pub-cite">{{ authors }}, {{ title }} {{ details | strip }}{% if p.note %} {{ p.note }}{% endif %}.</p>
+    {%- if p.links or p.bibtex %}
     <div class="btns">
       {% include link-buttons.html links=p.links %}
       {%- if p.bibtex %}
       <details class="bibtex"><summary class="btn">BibTeX</summary><pre><code>{{ p.bibtex | strip | xml_escape }}</code></pre></details>
       {%- endif %}
     </div>
+    {%- endif %}
   </div>
 </li>
