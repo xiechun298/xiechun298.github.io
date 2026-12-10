@@ -13,6 +13,7 @@
   type: preprint
   links:
     arxiv: https://arxiv.org/abs/2612.00937
+    paper: https://doi.org/10.48550/ARXIV.2612.00937
     project: https://xiechun298.github.io/Field-PIC/
     code: https://github.com/xiechun298/Field-PIC
   selected: true
@@ -24,6 +25,7 @@
   type: preprint
   links:
     arxiv: https://arxiv.org/abs/2611.33371
+    paper: https://doi.org/10.48550/ARXIV.2611.33371
     project: https://xiechun298.github.io/MotifFlow/
     code: https://github.com/xiechun298/MotifFlow
   selected: true
@@ -58,6 +60,18 @@
   links:
     paper: https://doi.org/10.1109/ICEIC69189.2026.11386366
     arxiv: https://arxiv.org/abs/2602.06163
+- title: A Consideration on Video-Based Behavior Analysis for Skill Evaluation of Pipe Jacking Operators
+  authors: Hina Kawashima, Chun Xie, Yutaka Odawara, Keita Matsuo, Yohei Kawamura, Itaru Kitahara
+  venue: The 25th International Conference on Electronics, Information, and Communication (ICEIC2026)
+  short: ICEIC 2026
+  year: 2026
+  type: conference
+- title: 3D Human Pose Estimation from Pseudo-Two-Viewpoints Videos
+  authors: Ayaka Shimazu, Chun Xie, Satoru Tanigawa, Itaru Kitahara
+  venue: International Workshop on Advanced Imaging Technology (IWAIT) 2026
+  short: IWAIT 2026
+  year: 2026
+  type: conference
 - title: Gaze Pattern Acquisition by VR Golf Swing Observation for Instructor Skill Evaluation
   authors: Kazuma Tanoguchi, Yuto Nakamura, Chun Xie, I. Kitahara
   venue: Proceedings of the 14th International Congress on Sport Sciences Research and Technology Support
@@ -72,6 +86,21 @@
   type: conference
   links:
     paper: https://doi.org/10.5220/0015343600004981
+- title: 'CanonFuse3D: Reliability-Gated Fusion of Uncalibrated Dual-View 3D Human Pose Streams for Fast-Moving Athletes'
+  authors: Kaixu Chen, qingyu wang, Chun Xie, Eiichi Naito, Toshitaka Kimura, itaru kitahara
+  venue: SSRN preprint
+  short: SSRN
+  year: 2026
+  type: preprint
+  links:
+    paper: https://doi.org/10.2139/ssrn.7532382
+- title: 'Dual-S3D: Hierarchical Dual-Path Selective SSM-CNN for High-Fidelity Implicit Reconstruction'
+  authors: Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, Itaru Kitahara
+  venue: IEEE/CVF International Conference on Computer Vision (ICCV2025)
+  short: ICCV 2025
+  year: 2025
+  type: conference
+  highlight: true
 - title: 'MGP-KAD: Multimodal Geometric Priors and Kolmogorov-Arnold Decoder for Single-View 3D Reconstruction in Complex Scenes'
   authors: Luoxi Zhang, Chun Xie, I. Kitahara
   venue: IEEE International Conference on Image Processing (ICIP)
@@ -81,6 +110,13 @@
   links:
     paper: https://doi.org/10.1109/ICIP55913.2025.11083973
     arxiv: https://arxiv.org/abs/2602.06158
+- title: Accelerating Surgical Skill Acquisition by Using Multi-View Bullet-Time Video Generation
+  authors: Yinghao Wang, Chun Xie, Koichiro Kumano, Daichi Kitaguchi, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara
+  venue: Applied Sciences
+  year: 2025
+  type: journal
+  links:
+    paper: https://doi.org/10.3390/app15168830
 - title: 'SV-DRR: High-Fidelity Novel View X-Ray Synthesis Using Diffusion Model'
   authors: Chun Xie, Y. Yoshii, I. Kitahara
   venue: International Conference on Medical Image Computing and Computer-Assisted Intervention
@@ -100,6 +136,14 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/jimaging11070246
+- title: Knowledge Calibration Distillation
+  authors: Chun Xie, Huimin Tong, Guoxi Xu, Yipeng Chen, Li Luking, Yiwei Chen
+  venue: 2025 IEEE International Conference on Multimedia and Expo (ICME)
+  short: ICME 2025
+  year: 2025
+  type: conference
+  links:
+    paper: https://doi.org/10.1109/icme59968.2025.11210122
 - title: 'BrushGaussian: Brushstroke-Based Stylization for 3D Gaussian Splatting'
   authors: Zhi-Zheng Xiang, Chun Xie, I. Kitahara
   venue: Applied Sciences
@@ -146,6 +190,7 @@
   type: preprint
   links:
     arxiv: https://arxiv.org/abs/2411.12635
+    paper: https://doi.org/10.48550/arXiv.2411.12635
 - title: A 3D Model Generation from a Single Snapshot in Outdoor Scene
   authors: Luoxi Zhang, Chun Xie, I. Kitahara
   venue: Global Conference on Consumer Electronics
@@ -178,34 +223,41 @@
   type: conference
   links:
     arxiv: https://arxiv.org/abs/2410.08152
+    paper: https://doi.org/10.1007/978-981-96-0901-7_15
 - title: Camera work estimation from a monocular video based on optical flow
   authors: Jinta Sakai, Chun Xie, Hidehiko Shishido, I. Kitahara
-  venue: ''
+  venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
   year: 2024
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018893
 - title: 3D reconstruction for pipe-shaped object using an omnidirectional camera and a spherical mirror
   authors: Yuya Hiruta, Chun Xie, Yutaka Odawara, Keita Matsuo, Youhei Kawamura, I. Kitahara
-  venue: ''
+  venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
   year: 2024
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018241
 - title: Estimation of mitt movement trajectory in catcher framing from baseball video
   authors: Yamato Kanno, Chun Xie, Hidehiko Shishido, Y. Kameda, I. Kitahara
-  venue: ''
+  venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
   year: 2024
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018717
 - title: Complementary depth integration using convolutional autoencoder
   authors: Mitsuhiro Murata, Chun Xie, Hidehiko Shishido, Takeshi Endo, I. Kitahara
-  venue: ''
+  venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
   year: 2024
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018718
+- title: 2D-3D Registration Method for X-Ray Image Using 3D Reconstruction based on Deep Neural Network
+  authors: Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara
+  venue: The 8th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC2024)
+  short: IEVC 2024
+  year: 2024
+  type: conference
 - title: Construction of Multi-View Capturing System for Laparotomy
   authors: Ryotaro Takatsuki, Chun Xie, Koichiro Kumano, Daichi Kitazuch, S. Hashimoto, Tatsuya Oda, I. Kitahara
   venue: International Conference on Electronics, Information and Communications
@@ -355,9 +407,9 @@
     paper: https://www.semanticscholar.org/paper/03dc3783d0d3491d917d6587e7c7f1045f20c764
 - title: Geometric Calibration of Projector Using a Mobile Camera for Spatial Augmented Reality
   authors: Chun Xie, Hidehiko Shishido, Y. Kameda, I. Kitahara
-  venue: ''
+  venue: Transactions of the Virtual Reality Society of Japan
   year: 2020
-  type: other
+  type: journal
   links:
     paper: https://doi.org/10.18974/TVRSJ.25.2_138
 - title: A Projector Calibration Method Using a Mobile Camera for Projection Mapping System
@@ -375,6 +427,11 @@
   type: conference
   links:
     paper: https://doi.org/10.1109/VR.2019.8798231
+- title: 視覚教示による学習支援のための大規模床面投影システム
+  authors: 謝 淳, 髙橋 一誠, 大木 美加, ブロー バティスト, 北原 格, 鈴木 健嗣
+  venue: 電子情報通信学会論文誌A
+  year: 2019
+  type: journal
 - title: A Calibration Method of Floor Projection System for Learning Aids at School Gym
   authors: Chun Xie, Hidehiko Shishido, Mika Oki, Y. Kameda, Kenji Suzuki, I. Kitahara
   venue: International Conference on Image Processing, Applications and Systems
@@ -399,3 +456,10 @@
   type: conference
   links:
     paper: https://doi.org/10.1145/2983310.2989183
+- title: Efficient broadcasting in multi-hop wireless networks with a realistic physical layer
+  authors: Gary K.w. Wong, Hai Liu, Xiaowen Chu, Yiu-Wing Leung, Chun Xie
+  venue: Ad Hoc Networks
+  year: 2013
+  type: journal
+  links:
+    paper: https://doi.org/10.1016/j.adhoc.2010.12.001

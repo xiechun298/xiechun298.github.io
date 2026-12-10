@@ -133,8 +133,8 @@ RM_TYPES = {
 def convert_rm(it, me_name, aliases):
     title = (pick(it.get("paper_title")) or "").strip()
     names = pick(it.get("authors")) or []
-    authors = [canonical(a.get("name", ""), me_name, aliases) for a in names]
-    venue = (pick(it.get("publication_name")) or "").strip()
+    authors = [canonical(rm_name(a.get("name", "")), me_name, aliases) for a in names]
+    venue = re.sub(r"^[\s)\]}.,;:-]+|[\s(\[{,;:-]+$", "", pick(it.get("publication_name")) or "")
     date = it.get("publication_date") or ""
     year = int(date[:4]) if date[:4].isdigit() else None
     ptype = RM_TYPES.get(it.get("published_paper_type"), "other")
@@ -156,10 +156,15 @@ def convert_rm(it, me_name, aliases):
             links["paper"] = sa["@id"]
     if arxiv and not doi and "arxiv" in venue.lower():
         ptype, venue = "preprint", "arXiv preprint"
+    elif doi.lower().startswith("10.2139/ssrn"):
+        ptype, venue = "preprint", venue or "SSRN preprint"
+    elif ptype in ("journal", "other") and CONF_RE.search(venue):
+        # researchmap entries are often filed as "journal" even for conference papers
+        ptype = "domestic" if (it.get("languages") or []) == ["jpn"] else "conference"
     entry = {"title": title, "authors": ", ".join(authors), "venue": venue}
     m = re.search(r"\(([A-Z][A-Za-z]{1,9})(?:'?\s?(\d{2,4}))?\)", venue)
     if ptype == "preprint":
-        entry["short"] = "arXiv"
+        entry["short"] = "SSRN" if "ssrn" in venue.lower() else "arXiv"
     elif m and year:
         entry["short"] = f"{m.group(1)} {year}"
     entry.update({"year": year, "type": ptype, "links": links})
@@ -169,6 +174,19 @@ def convert_rm(it, me_name, aliases):
     entry["_date"] = date or f"{year or 0}-00-00"
     entry["_source"] = "researchmap"
     return entry
+
+
+CONF_RE = re.compile(r"proceedings|conference|congress|symposium|workshop", re.I)
+CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
+
+
+def rm_name(name):
+    """researchmap writes "Family, Given" ("KITAHARA, Itaru", "謝, 淳")."""
+    name = name.strip()
+    if "," in name:
+        fam, giv = [x.strip() for x in name.split(",", 1)]
+        name = f"{fam} {giv}" if CJK_RE.search(fam) else f"{giv} {fam}"
+    return " ".join(w.capitalize() if w.isupper() and len(w) > 1 else w for w in name.split())
 
 
 def canonical(name, me_name, aliases):
@@ -233,7 +251,7 @@ def classify(p, venue_name):
         return "conference"
     if "JournalArticle" in types:
         return "journal"
-    if re.search(r"proceedings|conference|congress|symposium|workshop", venue_name, re.I):
+    if CONF_RE.search(venue_name):
         return "conference"
     return "other"
 
