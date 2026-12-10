@@ -1,9 +1,9 @@
 # News shown on the homepage, newest first. Markdown links are allowed in "text".
-# The homepage shows the latest 6 entries.
+# The homepage shows the latest 6 entries. Quote dates ("2025.10"), or YAML reads them as numbers (2025.1).
 
-- date: 2026.12
+- date: "2026.12"
   text: "**Field-PIC** is released on arXiv. [[project page]](https://xiechun298.github.io/Field-PIC/)"
-- date: 2026.11
+- date: "2026.11"
   text: "**MotifFlow** is released on arXiv. [[project page]](https://xiechun298.github.io/MotifFlow/)"
-- date: 2025
+- date: "2025.09"
   text: "**SV-DRR** is published at MICCAI 2025. [[paper]](https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54)"
