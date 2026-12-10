@@ -79,7 +79,7 @@ layout: default
 
 <section id="publications" class="section">
   <h2>Selected Publications</h2>
-  {%- assign selected = site.data.publications | where: "selected", true %}
+  {%- assign selected = site.data.publications | where: "selected", true | where_exp: "p", "p.hidden != true" %}
   {% include pub-list.html pubs=selected %}
   <p class="more"><a href="{{ '/publications/' | relative_url }}">Full publication list {% include icon.html name="arrow" %}</a></p>
 </section>

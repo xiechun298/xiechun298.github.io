@@ -13,6 +13,7 @@
 #    month (1-12), volume, number, article (Art. no.), pages, doi, note   optional, IEEE fields
 #    short     badge text, e.g. "MICCAI 2025";  highlight: true -> colored badge
 #    selected  true -> also listed on the homepage
+#    hidden    true -> kept in the database but not shown on the site
 #    links     project / paper / arxiv / code / pdf / slides / video / poster
 #    bibtex    BibTeX entry (adds a "BibTeX" button)
 # ------------------------------------------------------------
@@ -520,6 +521,7 @@
   year: 2020
   month: 3
   short: Ph.D. Thesis
+  hidden: true
 
 - title: 'Field-PIC: Point cloud in-context learning via field transfer'
   authors: [Chun Xie, Itaru Kitahara]

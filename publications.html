@@ -4,7 +4,7 @@ title: Publications
 permalink: /publications/
 description: Full publication list of Chun Xie (University of Tsukuba).
 ---
-{%- assign pubs = site.data.publications -%}
+{%- assign pubs = site.data.publications | where_exp: "p", "p.hidden != true" -%}
 {%- assign present = pubs | map: "type" | uniq -%}
 {%- assign order = "journal,conference,preprint,domestic,thesis,other" | split: "," -%}
 {%- assign types = "" | split: "" -%}
