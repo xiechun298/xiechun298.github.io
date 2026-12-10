@@ -9,7 +9,7 @@
     {%- assign primary = p.links.project | default: p.links.paper | default: p.links.arxiv %}
     <p class="pub-title">{% if primary %}<a href="{{ primary }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
     <p class="pub-authors">{{ p.authors | replace: me, me_bold }}</p>
-    <p class="pub-venue"><em>{{ p.venue }}</em>, {{ p.year }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</p>
+    <p class="pub-venue">{% if p.venue and p.venue != "" %}<em>{{ p.venue }}</em>, {% endif %}{{ p.year }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</p>
     <div class="btns">
       {% include link-buttons.html links=p.links %}
       {%- if p.bibtex %}

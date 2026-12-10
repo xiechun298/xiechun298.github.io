@@ -29,6 +29,16 @@ overrides:
       paper: https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54
       code: https://github.com/xiechun298/SV-DRR
 
+  # Venue names Semantic Scholar got wrong
+  - match: "10.1109/ICIP55913.2025.11083973"   # MGP-KAD
+    venue: IEEE International Conference on Image Processing (ICIP)
+  - match: "10.1007/978-3-031-93567-1_27"
+    venue: HCI International 2025
+    short: HCII 2025
+  - match: "10.1007/978-3-031-94150-4_17"
+    venue: HCI International 2025
+    short: HCII 2025
+
   # Example:
   # - match: "10.1109/CVPR52733.2024.01234"
   #   note: Oral
@@ -37,8 +47,9 @@ overrides:
 
 # Papers Semantic Scholar wrongly attributes to you (another "Chun Xie").
 # Put the title or the Semantic Scholar paperId here and they disappear.
-exclude: []
-  # - "Some Paper Written By Someone Else"
+exclude:
+  # Different co-authors from all other papers; most likely another "Chun Xie". Delete this line if it is yours.
+  - "Object Tracking Method based on 3D Cartoon Animation in Broadcast Soccer Videos"
 
 # Papers Semantic Scholar does not have at all (e.g. domestic conferences).
 # Same format as entries in _data/publications.yml.

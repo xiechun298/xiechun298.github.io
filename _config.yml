@@ -37,7 +37,7 @@ links:
 publications:
   # Number at the end of your author page URL: https://www.semanticscholar.org/author/<name>/<ID>
   # Leave empty to keep _data/publications.yml as it is.
-  semantic_scholar_id: ""
+  semantic_scholar_id: "143975466"
   # Venues whose badge is highlighted automatically
   highlight_venues: [CVPR, ICCV, ECCV, NeurIPS, ICLR, ICML, AAAI, IJCAI, MICCAI, SIGGRAPH, TPAMI, IJCV, TIP, TMI, MedIA]
 
