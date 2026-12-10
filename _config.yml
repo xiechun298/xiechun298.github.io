@@ -17,7 +17,7 @@ author:
   location: Tsukuba, Ibaraki, Japan
   # Put a photo at assets/img/profile.jpg and set the path here.
   # Leave empty to show the "CX" monogram instead.
-  avatar: ""
+  avatar: /assets/img/profile.jpg
   research_interests:
     - 3D point cloud learning
     - In-context learning
