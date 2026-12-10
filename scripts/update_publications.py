@@ -201,7 +201,7 @@ def rm_name(name):
     if "," in name:
         fam, giv = [x.strip() for x in name.split(",", 1)]
         name = f"{fam} {giv}" if CJK_RE.search(fam) else f"{giv} {fam}"
-    return " ".join(w.capitalize() if w.isupper() and len(w) > 1 else w for w in name.split())
+    return " ".join(w.capitalize() if w.isupper() and w.isalpha() and len(w) > 1 else w for w in name.split())
 
 
 def canonical(name, me_name, aliases):

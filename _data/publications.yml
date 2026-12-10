@@ -409,13 +409,6 @@
   type: conference
   links:
     paper: https://doi.org/10.1109/GCCE53005.2021.9622047
-- title: 3D Reconstruction of Bone Structure from Multi-View X-Ray Images Using Planar Markers
-  authors: Chun Xie, Hidehiko Shishido, Y. Yoshii, I. Kitahara
-  venue: ''
-  year: 2021
-  type: other
-  links:
-    paper: https://www.semanticscholar.org/paper/03dc3783d0d3491d917d6587e7c7f1045f20c764
 - title: Geometric Calibration of Projector Using a Mobile Camera for Spatial Augmented Reality
   authors: Chun Xie, Hidehiko Shishido, Y. Kameda, I. Kitahara
   venue: Transactions of the Virtual Reality Society of Japan
@@ -471,7 +464,7 @@
   links:
     paper: https://doi.org/10.1145/2983310.2989183
 - title: Efficient broadcasting in multi-hop wireless networks with a realistic physical layer
-  authors: Gary K.w. Wong, Hai Liu, Xiaowen Chu, Yiu-Wing Leung, Chun Xie
+  authors: Gary K.W. Wong, Hai Liu, Xiaowen Chu, Yiu-Wing Leung, Chun Xie
   venue: Ad Hoc Networks
   year: 2013
   type: journal
