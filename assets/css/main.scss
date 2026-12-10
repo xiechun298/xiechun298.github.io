@@ -207,10 +207,17 @@ h2 {
 .pub-cite em { color: var(--fg); opacity: .85; }
 .pub .btns { margin-top: 10px; }
 .bibtex[open] { flex-basis: 100%; }
+.bib-box { position: relative; margin-top: 8px; }
 .bibtex pre {
-  margin: 8px 0 0; padding: 12px 14px; overflow-x: auto;
+  margin: 0; padding: 12px 14px; overflow-x: auto;
   background: var(--chip); border-radius: 8px; font-size: 12.5px; line-height: 1.5;
 }
+.copy-bib {
+  position: absolute; top: 8px; right: 8px;
+  font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg-elev); color: var(--muted);
+}
+.copy-bib:hover { color: var(--accent); border-color: var(--accent); }
 .more { margin: 14px 0 0; }
 .more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
 

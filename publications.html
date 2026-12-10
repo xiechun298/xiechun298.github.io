@@ -13,6 +13,7 @@ description: Full publication list of Chun Xie (University of Tsukuba).
 <section class="section page-head">
   <h1>Publications</h1>
   <p class="muted">{{ pubs.size }} publications · newest first.
+    <a href="{{ '/publications.bib' | relative_url }}" download>Download all as BibTeX</a>.
     {%- for l in site.links %}{% if l.icon == "scholar" %} See also <a href="{{ l.url }}">Google Scholar</a>.{% endif %}{% endfor %}
   </p>
   {%- if types.size > 1 %}

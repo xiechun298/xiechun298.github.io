@@ -250,6 +250,23 @@ def to_entry(c, cfg):
     return e
 
 
+BIB_STOP = {"a", "an", "the", "on", "of", "for", "in", "to", "by", "with", "toward", "towards"}
+
+
+def slug(t):
+    """Jekyll's `slugify` (default mode) followed by removing the hyphens."""
+    return re.sub(r"[^\w]|_", "", unicodedata.normalize("NFC", str(t)).lower())
+
+
+def bib_key(e):
+    """Same key as _includes/bibtex-entry.html builds."""
+    if e.get("bibkey"):
+        return e["bibkey"]
+    fam = slug((e.get("authors") or [""])[0].split(" ")[-1])
+    word = next((w for w in map(slug, str(e.get("title", "")).split(" ")) if w and w not in BIB_STOP), "")
+    return f"{fam}{e.get('year')}{word}"
+
+
 class FlowListDumper(yaml.SafeDumper):
     pass
 
@@ -290,6 +307,7 @@ def main():
     db = yaml.safe_load(open(DB, encoding="utf-8")) or []
     db_entries = [{"title": e.get("title", ""), "year": e.get("year"), "keys": db_keys(e)} for e in db]
 
+    bib_keys = {bib_key(e) for e in db}
     added = []
     for c in candidates:
         if c["keys"] & seen:
@@ -298,7 +316,15 @@ def main():
         seen |= c["keys"]
         if init or not c["year"] or any(same_paper(c, d) for d in db_entries):
             continue
-        added.append(to_entry(c, cfg))
+        e = to_entry(c, cfg)
+        key, suffix = bib_key(e), "b"
+        while key in bib_keys:  # keep BibTeX keys unique
+            key = bib_key(e) + suffix
+            suffix = chr(ord(suffix) + 1)
+        if key != bib_key(e):
+            e["bibkey"] = key
+        bib_keys.add(key)
+        added.append(e)
 
     if added:
         stamp = datetime.date.today().isoformat()

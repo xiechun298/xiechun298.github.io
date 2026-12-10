@@ -39,13 +39,10 @@
   </div>
   <div class="pub-body">
     <p class="pub-cite">{{ authors }}, {{ title }} {{ details | strip }}{% if p.note %} {{ p.note }}{% endif %}.</p>
-    {%- if p.links or p.bibtex %}
+    {%- if p.bibtex %}{% assign bib = p.bibtex | strip %}{% else %}{% capture bib %}{% include bibtex-entry.html pub=p %}{% endcapture %}{% endif %}
     <div class="btns">
       {% include link-buttons.html links=p.links %}
-      {%- if p.bibtex %}
-      <details class="bibtex"><summary class="btn">BibTeX</summary><pre><code>{{ p.bibtex | strip | xml_escape }}</code></pre></details>
-      {%- endif %}
+      <details class="bibtex"><summary class="btn">BibTeX</summary><div class="bib-box"><button type="button" class="copy-bib">Copy</button><pre><code>{{ bib | strip | xml_escape }}</code></pre></div></details>
     </div>
-    {%- endif %}
   </div>
 </li>

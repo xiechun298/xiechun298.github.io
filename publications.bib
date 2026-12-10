@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /publications.bib
+---
+{%- comment -%} All publications shown on the site, generated from _data/publications.yml {%- endcomment -%}
+% Publications of {{ site.author.name }} -- generated from {{ site.url }}{{ site.baseurl }}/publications/
+% Last updated {{ site.time | date: "%Y-%m-%d" }}
+{%- assign pubs = site.data.publications | where_exp: "p", "p.hidden != true" | group_by: "year" | sort: "name" | reverse %}
+{%- for g in pubs %}
+{%- assign items = g.items | sort: "month", "first" | reverse %}
+{%- for p in items %}
+{% if p.bibtex %}{{ p.bibtex | strip }}{% else %}{% include bibtex-entry.html pub=p %}{% endif %}
+{%- endfor %}
+{%- endfor %}

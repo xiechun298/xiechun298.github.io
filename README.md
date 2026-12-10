@@ -15,6 +15,7 @@ Almost everything is edited through YAML files. You rarely need to touch HTML.
 | Recent projects (homepage cards) | `_data/projects.yml` + image in `assets/img/projects/` |
 | Publications (database, IEEE style on the site) | `_data/publications.yml` |
 | Experience / education | `_data/cv.yml` |
+| BibTeX (per paper + /publications.bib) | generated from `_data/publications.yml` by `_includes/bibtex-entry.html`; set `bibkey` or `bibtex` in an entry to override |
 | Styles | `assets/css/main.scss` |
 
 ### Publications

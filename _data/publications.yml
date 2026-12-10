@@ -15,7 +15,8 @@
 #    selected  true -> also listed on the homepage
 #    hidden    true -> kept in the database but not shown on the site
 #    links     project / paper / arxiv / code / pdf / slides / video / poster
-#    bibtex    BibTeX entry (adds a "BibTeX" button)
+#    bibkey    BibTeX key (default: <first author family name><year><first title word>)
+#    bibtex    full BibTeX entry, replaces the auto-generated one
 # ------------------------------------------------------------
 
 - title: Accelerating surgical skill acquisition by using multi-view bullet-time video generation
@@ -83,6 +84,7 @@
   year: 2024
   month: 12
   short: IIEEJ TIEVC 2024
+  bibkey: shrestha20242d3dtievc
 
 - title: 'Dual-S3D: Hierarchical dual-path selective SSM-CNN for high-fidelity implicit reconstruction'
   authors: [Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, Itaru Kitahara]
@@ -513,6 +515,7 @@
   short: IPAS 2018
   links:
     paper: https://doi.org/10.1109/IPAS.2018.8708860
+  bibkey: xie2018calibrationipas
 
 - title: Projector calibration for spatial augmented reality in large-scale space
   authors: [Chun Xie]

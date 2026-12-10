@@ -1,0 +1,65 @@
+{%- comment -%}
+  BibTeX for one database entry (include.pub). Plain text; HTML-escape it when putting it in a page.
+  Key: bibkey field if set, else <first author family name><year><first significant title word>.
+{%- endcomment -%}
+{%- assign p = include.pub -%}
+{%- assign bmonths = "jan,feb,mar,apr,may,jun,jul,aug,sep,oct,nov,dec" | split: "," -%}
+{%- assign stop = "a,an,the,on,of,for,in,to,by,with,toward,towards" | split: "," -%}
+{%- if p.bibkey -%}
+  {%- assign key = p.bibkey -%}
+{%- else -%}
+  {%- assign fam = p.authors.first | split: " " | last | slugify | remove: "-" -%}
+  {%- assign word = "" -%}
+  {%- assign words = p.title | split: " " -%}
+  {%- for w in words -%}{%- assign w2 = w | slugify | remove: "-" -%}{%- unless w2 == "" or stop contains w2 -%}{%- assign word = w2 -%}{%- break -%}{%- endunless -%}{%- endfor -%}
+  {%- assign key = fam | append: p.year | append: word -%}
+{%- endif -%}
+{%- case p.type -%}
+  {%- when "journal" -%}{%- assign kind = "article" -%}{%- assign vfield = "journal" -%}
+  {%- when "conference" or "domestic" or "workshop" -%}{%- assign kind = "inproceedings" -%}{%- assign vfield = "booktitle" -%}
+  {%- when "thesis" -%}{%- assign kind = "phdthesis" -%}{%- assign vfield = "school" -%}
+  {%- else -%}{%- assign kind = "misc" -%}{%- assign vfield = "howpublished" -%}
+{%- endcase -%}
+{%- assign esc_title = p.title | replace: "&", "\&" | replace: "%", "\%" | replace: "–", "--" -%}
+{%- assign esc_venue = p.venue | replace: "&", "\&" | replace: "%", "\%" | replace: "–", "--" -%}
+{%- if p.type == "thesis" -%}{%- assign esc_venue = esc_venue | remove: "Ph.D. dissertation, " -%}{%- endif -%}
+{%- assign arxiv_id = "" -%}
+{%- if p.type == "preprint" and p.venue contains "arXiv:" -%}{%- assign arxiv_id = p.venue | split: "arXiv:" | last -%}{%- endif -%}
+@{{ kind }}{ {{- key }},
+  author    = { {{- p.authors | join: " and " }}},
+  title     = { {{- esc_title }}},
+{%- if arxiv_id != "" %}
+  howpublished = {arXiv preprint arXiv:{{ arxiv_id }}},
+  eprint    = { {{- arxiv_id }}},
+  archivePrefix = {arXiv},
+{%- elsif p.venue %}
+  {{ vfield }} = { {{- esc_venue }}},
+{%- endif %}
+{%- if p.volume %}
+  volume    = { {{- p.volume }}},
+{%- endif %}
+{%- if p.number %}
+  number    = { {{- p.number }}},
+{%- endif %}
+{%- if p.article %}
+  articleno = { {{- p.article }}},
+{%- endif %}
+{%- if p.pages %}
+  pages     = { {{- p.pages | append: "" | replace: "–", "--" | replace: "-", "--" | replace: "----", "--" }}},
+{%- endif %}
+  year      = { {{- p.year }}},
+{%- if p.month %}
+  {%- assign mi = p.month | minus: 1 %}
+  month     = {{ bmonths[mi] }},
+{%- endif %}
+{%- if p.doi %}
+  doi       = { {{- p.doi }}},
+{%- endif %}
+{%- assign url = p.links.paper | default: p.links.project %}
+{%- if url and arxiv_id == "" %}
+  url       = { {{- url }}},
+{%- endif %}
+{%- if p.note %}
+  note      = { {{- p.note | remove: "(" | remove: ")" | capitalize }}},
+{%- endif %}
+}
