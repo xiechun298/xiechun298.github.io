@@ -1,0 +1,33 @@
+# Experience and education shown on the homepage, newest first.
+
+experience:
+  - period: 2023.09 – present
+    role: Assistant Professor
+    org: University of Tsukuba
+    place: Ibaraki, Japan
+  - period: 2021.04 – 2023.08
+    role: Postdoctoral Researcher
+    org: University of Tsukuba
+    place: Ibaraki, Japan
+  - period: 2020.04 – 2021.03
+    role: CV Engineer
+    org: teamLab Inc.
+    place: Tokyo, Japan
+  - period: 2012.10 – 2013.09
+    role: Programmer
+    org: China Mobile Hong Kong
+    place: Hong Kong, China
+
+education:
+  - period: 2017.04 – 2020.03
+    degree: Ph.D. in Human Informatics
+    org: University of Tsukuba
+  - period: 2015.04 – 2017.03
+    degree: M.E. in System and Information Engineering
+    org: University of Tsukuba
+  - period: 2011.09 – 2012.08
+    degree: M.E. in Computer Science and Engineering
+    org: The Chinese University of Hong Kong
+  - period: 2007.09 – 2011.08
+    degree: B.Sc. in Computer Science
+    org: Hong Kong Baptist University

@@ -1,0 +1,15 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ "/" | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  <url><loc>{{ "/publications/" | absolute_url }}</loc><lastmod>{{ site.time | date_to_xmlschema }}</lastmod></url>
+  {%- comment %} Project pages hosted under this domain (e.g. xiechun298.github.io/Field-PIC/) {% endcomment %}
+  {%- assign root = site.url | append: "/" %}
+  {%- for p in site.data.projects %}
+  {%- if p.links.project contains root %}
+  <url><loc>{{ p.links.project }}</loc></url>
+  {%- endif %}
+  {%- endfor %}
+</urlset>

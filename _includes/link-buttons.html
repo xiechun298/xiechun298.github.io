@@ -1,0 +1,20 @@
+{%- comment -%}Renders a links map (project/paper/arxiv/code/...) as small buttons, in a fixed order.{%- endcomment -%}
+{%- assign order = "project,paper,pdf,arxiv,code,demo,video,slides,poster,bibtex_url" | split: "," -%}
+{%- for key in order -%}
+  {%- assign href = include.links[key] -%}
+  {%- if href -%}
+    {%- case key -%}
+      {%- when "project" -%}{%- assign label = "Project" -%}
+      {%- when "paper" -%}{%- assign label = "Paper" -%}
+      {%- when "pdf" -%}{%- assign label = "PDF" -%}
+      {%- when "arxiv" -%}{%- assign label = "arXiv" -%}
+      {%- when "code" -%}{%- assign label = "Code" -%}
+      {%- when "demo" -%}{%- assign label = "Demo" -%}
+      {%- when "video" -%}{%- assign label = "Video" -%}
+      {%- when "slides" -%}{%- assign label = "Slides" -%}
+      {%- when "poster" -%}{%- assign label = "Poster" -%}
+      {%- when "bibtex_url" -%}{%- assign label = "BibTeX" -%}
+    {%- endcase -%}
+    <a class="btn{% if key == 'code' %} btn-code{% endif %}" href="{{ href }}">{% if key == "code" %}{% include icon.html name="github" %}{% endif %}{{ label }}</a>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,50 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if site.google_site_verification %}
+<meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{%- endif %}
+{%- if page.title and page.url != "/" %}
+  {%- assign full_title = page.title | append: " · " | append: site.title %}
+{%- else %}
+  {%- assign full_title = site.title | append: " · " | append: site.author.affiliation %}
+{%- endif %}
+{%- assign desc = page.description | default: site.description | strip_newlines | strip %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="author" content="{{ site.author.name }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{%- if site.author.avatar != "" %}
+<meta property="og:image" content="{{ site.author.avatar | absolute_url }}">
+{%- endif %}
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5fbf'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='white' text-anchor='middle'%3ECX%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author.name | jsonify }},
+  "jobTitle": {{ site.author.position | jsonify }},
+  "url": {{ site.url | append: site.baseurl | append: "/" | jsonify }},
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": {{ site.author.affiliation | jsonify }},
+    "url": {{ site.author.affiliation_url | jsonify }}
+  },
+  "knowsAbout": {{ site.author.research_interests | jsonify }},
+  "sameAs": [{% for l in site.links %}{% unless l.url contains "mailto:" or l.url contains "/assets/" %}{% if seen %}, {% endif %}{{ l.url | jsonify }}{% assign seen = true %}{% endunless %}{% endfor %}]
+}
+</script>

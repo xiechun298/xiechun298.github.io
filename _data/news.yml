@@ -1,0 +1,9 @@
+# News shown on the homepage, newest first. Markdown links are allowed in "text".
+# The homepage shows the latest 6 entries.
+
+- date: 2026.12
+  text: "**Field-PIC** is released on arXiv. [[project page]](https://xiechun298.github.io/Field-PIC/)"
+- date: 2026.11
+  text: "**MotifFlow** is released on arXiv. [[project page]](https://xiechun298.github.io/MotifFlow/)"
+- date: 2025
+  text: "**SV-DRR** is published at MICCAI 2025. [[paper]](https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54)"

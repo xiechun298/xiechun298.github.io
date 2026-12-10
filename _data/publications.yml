@@ -1,0 +1,51 @@
+# ------------------------------------------------------------
+#  Publication list — one entry per paper, newest first.
+#
+#  Required: title, authors, venue, year, type
+#  type:      conference | journal | preprint | workshop | domestic | other
+#  venue:     full venue name (shown in grey)
+#  short:     short tag shown as a badge, e.g. "MICCAI 2025" (optional)
+#  highlight: true  -> badge is colored (use for top venues)
+#  selected:  true  -> also shown under "Selected Publications" on the homepage
+#  note:      extra text, e.g. "Oral", "Best Paper Award" (optional)
+#  links:     any of paper / arxiv / project / code / pdf / slides / video / poster / bibtex_url
+#  bibtex:    paste a BibTeX entry (optional) -> adds a "BibTeX" toggle
+#  Your own name is bolded automatically (matches author.name in _config.yml).
+# ------------------------------------------------------------
+
+- title: "Field-PIC: Point Cloud In-Context Learning via Field Transfer"
+  authors: Chun Xie, Itaru Kitahara
+  venue: arXiv preprint
+  short: arXiv
+  year: 2026
+  type: preprint
+  selected: true
+  links:
+    project: https://xiechun298.github.io/Field-PIC/
+    arxiv: https://arxiv.org/abs/2612.00937
+    code: https://github.com/xiechun298/Field-PIC
+
+- title: "MotifFlow: Training-Free, Self-Contained Style Transfer from Color to Motif in Rectified Flow Transformers"
+  authors: Chun Xie, Itaru Kitahara
+  venue: arXiv preprint
+  short: arXiv
+  year: 2026
+  type: preprint
+  selected: true
+  links:
+    project: https://xiechun298.github.io/MotifFlow/
+    arxiv: https://arxiv.org/abs/2611.33371
+    code: https://github.com/xiechun298/MotifFlow
+
+- title: "SV-DRR: High-Fidelity Novel View X-Ray Synthesis Using Diffusion Model"
+  authors: Chun Xie, Yuichi Yoshii, Itaru Kitahara
+  venue: Medical Image Computing and Computer Assisted Intervention (MICCAI)
+  short: MICCAI 2025
+  highlight: true
+  year: 2025
+  type: conference
+  selected: true
+  links:
+    paper: https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54
+    arxiv: https://arxiv.org/abs/2507.05148
+    code: https://github.com/xiechun298/SV-DRR

@@ -1,0 +1,115 @@
+---
+layout: default
+---
+{%- assign a = site.author -%}
+
+<section class="hero">
+  <div class="avatar">
+    {%- if a.avatar != "" -%}
+    <img src="{{ a.avatar | relative_url }}" alt="{{ a.name }}" width="168" height="168">
+    {%- else -%}
+    <span class="monogram" aria-hidden="true">CX</span>
+    {%- endif -%}
+  </div>
+  <div class="hero-text">
+    <h1>{{ a.name }}</h1>
+    <p class="role">{{ a.position }} · <a href="{{ a.affiliation_url }}">{{ a.affiliation }}</a></p>
+    <p class="loc">{% include icon.html name="pin" %}{{ a.location }}</p>
+    <ul class="social">
+      {%- for l in site.links %}
+      <li><a href="{{ l.url | relative_url }}">{% include icon.html name=l.icon %}<span>{{ l.name }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>About</h2>
+  <div class="prose">
+    <p>
+      I am an Assistant Professor at the <a href="{{ a.affiliation_url }}">University of Tsukuba</a>, Japan.
+      I received my Ph.D. in Human Informatics from the University of Tsukuba in 2020, and worked as a
+      computer vision engineer at teamLab and as a postdoctoral researcher at the University of Tsukuba
+      before my current position.
+    </p>
+    <p>
+      My research spans 3D vision and generative models: learning on point clouds, diffusion and
+      rectified-flow based image generation and editing, and their applications to medical image synthesis.
+    </p>
+  </div>
+  <ul class="chips">
+    {%- for t in a.research_interests %}
+    <li>{{ t }}</li>
+    {%- endfor %}
+  </ul>
+</section>
+
+{%- if site.data.news and site.data.news.size > 0 %}
+<section id="news" class="section">
+  <h2>News</h2>
+  <ul class="news">
+    {%- for n in site.data.news limit: 6 %}
+    <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section id="projects" class="section">
+  <h2>Recent Projects</h2>
+  <div class="projects">
+    {%- for p in site.data.projects %}
+    {%- assign main = p.links.project | default: p.links.paper | default: p.links.code %}
+    <article class="project">
+      <a class="project-media" href="{{ main }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
+      </a>
+      <div class="project-body">
+        <div class="project-meta"><span class="badge badge-hl">{{ p.venue }}</span></div>
+        <h3><a href="{{ main }}">{{ p.title }}</a></h3>
+        <p class="project-sub">{{ p.subtitle }}</p>
+        <p class="project-desc">{{ p.description }}</p>
+        <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        <div class="btns">{% include link-buttons.html links=p.links %}</div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section id="publications" class="section">
+  <h2>Selected Publications</h2>
+  <ol class="pubs">
+    {%- for pub in site.data.publications %}
+      {%- if pub.selected %}{% include pub.html pub=pub %}{% endif %}
+    {%- endfor %}
+  </ol>
+  <p class="more"><a href="{{ '/publications/' | relative_url }}">Full publication list {% include icon.html name="arrow" %}</a></p>
+</section>
+
+<section id="cv" class="section cv">
+  <div>
+    <h2>Experience</h2>
+    <ul class="timeline">
+      {%- for e in site.data.cv.experience %}
+      <li>
+        <span class="tl-period">{{ e.period }}</span>
+        <span class="tl-title">{{ e.role }}</span>
+        <span class="tl-org">{{ e.org }}{% if e.place %}, {{ e.place }}{% endif %}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <ul class="timeline">
+      {%- for e in site.data.cv.education %}
+      <li>
+        <span class="tl-period">{{ e.period }}</span>
+        <span class="tl-title">{{ e.degree }}</span>
+        <span class="tl-org">{{ e.org }}</span>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

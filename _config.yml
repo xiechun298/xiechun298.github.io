@@ -1,0 +1,59 @@
+# ------------------------------------------------------------
+#  Site settings — edit these to update the header and metadata
+# ------------------------------------------------------------
+title: Chun Xie
+description: >-
+  Chun Xie, Assistant Professor at the University of Tsukuba. Research on 3D point
+  cloud learning, diffusion and flow-based image generation, and medical image synthesis.
+url: "https://xiechun298.github.io"
+baseurl: ""
+lang: en
+
+author:
+  name: Chun Xie
+  position: Assistant Professor
+  affiliation: University of Tsukuba
+  affiliation_url: https://www.tsukuba.ac.jp/en/
+  location: Tsukuba, Ibaraki, Japan
+  # Put a photo at assets/img/profile.jpg and set the path here.
+  # Leave empty to show the "CX" monogram instead.
+  avatar: ""
+  research_interests:
+    - 3D point cloud learning
+    - In-context learning
+    - Diffusion & rectified flow models
+    - Style transfer
+    - Medical image synthesis
+
+# Links shown under the name. Remove the leading "#" to enable one.
+links:
+  - { name: GitHub, icon: github, url: "https://github.com/xiechun298" }
+  # - { name: Email, icon: email, url: "mailto:you@example.com" }
+  # - { name: Google Scholar, icon: scholar, url: "https://scholar.google.com/citations?user=XXXX" }
+  # - { name: ORCID, icon: orcid, url: "https://orcid.org/0000-0000-0000-0000" }
+  # - { name: CV, icon: cv, url: "/assets/cv.pdf" }
+
+# Top navigation
+nav:
+  - { title: About, url: "/" }
+  - { title: Projects, url: "/#projects" }
+  - { title: Publications, url: "/publications/" }
+
+# Google Search Console verification token
+google_site_verification: nUC4XpbLbzX8scbvFv61BRfdHq3PU5fN1SrP2fZSCUc
+
+# ------------------------------------------------------------
+#  Build settings (GitHub Pages compatible)
+# ------------------------------------------------------------
+markdown: kramdown
+permalink: pretty
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache

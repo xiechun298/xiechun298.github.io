@@ -1,0 +1,46 @@
+# ------------------------------------------------------------
+#  Recent projects shown on the homepage (in this order).
+#  image: path under assets/img/projects/ (wide images look best)
+#  tags:  short keywords shown as chips
+#  links: any of project / paper / arxiv / code / demo / video
+# ------------------------------------------------------------
+
+- title: Field-PIC
+  subtitle: Point Cloud In-Context Learning via Field Transfer
+  image: /assets/img/projects/field-pic.jpg
+  venue: arXiv 2026
+  description: >-
+    Recasts point cloud in-context learning as pointwise field transfer: prompt and query
+    are jointly encoded and a per-point field is decoded and transferred to the query, so a
+    single model handles reconstruction, part removal, and denoising + segmentation from examples.
+  tags: [3D point cloud, In-context learning]
+  links:
+    project: https://xiechun298.github.io/Field-PIC/
+    arxiv: https://arxiv.org/abs/2612.00937
+    code: https://github.com/xiechun298/Field-PIC
+
+- title: MotifFlow
+  subtitle: Training-Free, Self-Contained Style Transfer from Color to Motif in Rectified Flow Transformers
+  image: /assets/img/projects/motifflow.jpg
+  venue: arXiv 2026
+  description: >-
+    Training-free style transfer in rectified flow transformers, with a single guidance
+    strength that moves the result from color-level transfer to motif-level restyling.
+  tags: [Rectified flow, Style transfer]
+  links:
+    project: https://xiechun298.github.io/MotifFlow/
+    arxiv: https://arxiv.org/abs/2611.33371
+    code: https://github.com/xiechun298/MotifFlow
+
+- title: SV-DRR
+  subtitle: High-Fidelity Novel View X-Ray Synthesis Using Diffusion Model
+  image: /assets/img/projects/sv-drr.jpg
+  venue: MICCAI 2025
+  description: >-
+    Synthesizes X-ray images from novel viewpoints given a single real X-ray, without the CT
+    volume that conventional digitally reconstructed radiographs (DRR) require.
+  tags: [Diffusion model, Medical imaging]
+  links:
+    paper: https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54
+    arxiv: https://arxiv.org/abs/2507.05148
+    code: https://github.com/xiechun298/SV-DRR
