@@ -1,0 +1,52 @@
+name: Update publications
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"   # every Monday 09:00 JST
+  workflow_dispatch:       # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - _data/publication_extras.yml
+      - scripts/update_publications.py
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-publications
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Fetch from Semantic Scholar
+        env:
+          S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional, only raises the rate limit
+        run: python scripts/update_publications.py
+
+      - name: Commit and rebuild site if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "Publication list unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/publications.yml
+          git commit -m "Update publication list from Semantic Scholar"
+          git push
+          # Pushes made with GITHUB_TOKEN may not trigger a Pages build, so request one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

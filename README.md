@@ -13,33 +13,28 @@ Almost everything is edited through YAML files. You rarely need to touch HTML.
 | Bio paragraph | `index.html` (section `#about`) |
 | News | `_data/news.yml` |
 | Recent projects (homepage cards) | `_data/projects.yml` + image in `assets/img/projects/` |
-| Publications (full list + selected ones on the homepage) | `_data/publications.yml` |
+| Publications (auto-synced from Semantic Scholar) | `_data/publication_extras.yml` (never edit `_data/publications.yml`) |
 | Experience / education | `_data/cv.yml` |
 | Styles | `assets/css/main.scss` |
 
-### Adding a paper
+### Publications are updated automatically
 
-Add an entry at the top of `_data/publications.yml`:
+`_data/publications.yml` is generated from Semantic Scholar by `scripts/update_publications.py`.
+The GitHub Action `.github/workflows/update-publications.yml` runs it every Monday,
+whenever `publication_extras.yml` changes, and on demand (Actions tab → *Update publications* → *Run workflow*).
+New papers (arXiv, conferences, journals) appear without any manual work.
 
-```yaml
-- title: "Paper Title"
-  authors: Chun Xie, Coauthor A, Itaru Kitahara
-  venue: IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
-  short: CVPR 2027        # badge text
-  highlight: true         # colored badge
-  year: 2027
-  type: conference        # conference | journal | preprint | workshop | domestic | other
-  selected: true          # also show on the homepage
-  links:
-    paper: https://...
-    arxiv: https://arxiv.org/abs/...
-    code: https://github.com/...
-  bibtex: |
-    @inproceedings{xie2027paper, ...}
-```
+Set it up once: put your Semantic Scholar author ID in `_config.yml` → `publications.semantic_scholar_id`.
 
-The Publications page groups papers by year automatically and adds a filter button for each `type`.
-Your own name is bolded automatically.
+Everything you want to add by hand goes in `_data/publication_extras.yml`:
+
+- `overrides`: add project/code links, `selected: true` (show on the homepage), a custom badge (`short`), `note: Oral`, `bibtex`.
+  Match the paper by arXiv id, DOI, or title.
+- `exclude`: hide papers wrongly attributed to you (another person with the same name).
+- `extra`: papers Semantic Scholar does not index, e.g. domestic conferences.
+
+Badges for venues listed in `publications.highlight_venues` (CVPR, MICCAI, ...) are highlighted automatically.
+To refresh locally: `pip install pyyaml && python3 scripts/update_publications.py`.
 
 ### Adding a profile photo
 

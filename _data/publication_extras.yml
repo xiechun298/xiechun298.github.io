@@ -1,0 +1,53 @@
+# ------------------------------------------------------------
+#  Hand-written additions to the auto-generated publication list.
+#  The list itself comes from Semantic Scholar (see _config.yml -> publications),
+#  so you only need this file for things Semantic Scholar does not know.
+#
+#  "match" accepts an arXiv id, a DOI, a Semantic Scholar paperId, or the paper title.
+# ------------------------------------------------------------
+
+# Add links / badges / homepage selection to papers that are fetched automatically.
+# Any field here replaces the fetched one; "links" are merged.
+overrides:
+  - match: "2612.00937"            # Field-PIC
+    selected: true
+    links:
+      project: https://xiechun298.github.io/Field-PIC/
+      code: https://github.com/xiechun298/Field-PIC
+
+  - match: "2611.33371"            # MotifFlow
+    selected: true
+    links:
+      project: https://xiechun298.github.io/MotifFlow/
+      code: https://github.com/xiechun298/MotifFlow
+
+  - match: "2507.05148"            # SV-DRR
+    selected: true
+    short: MICCAI 2025
+    highlight: true
+    links:
+      paper: https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54
+      code: https://github.com/xiechun298/SV-DRR
+
+  # Example:
+  # - match: "10.1109/CVPR52733.2024.01234"
+  #   note: Oral
+  #   bibtex: |
+  #     @inproceedings{...}
+
+# Papers Semantic Scholar wrongly attributes to you (another "Chun Xie").
+# Put the title or the Semantic Scholar paperId here and they disappear.
+exclude: []
+  # - "Some Paper Written By Someone Else"
+
+# Papers Semantic Scholar does not have at all (e.g. domestic conferences).
+# Same format as entries in _data/publications.yml.
+extra: []
+  # - title: "論文タイトル"
+  #   authors: Chun Xie, Itaru Kitahara
+  #   venue: 画像の認識・理解シンポジウム (MIRU)
+  #   short: MIRU 2025
+  #   year: 2025
+  #   type: domestic
+  #   links:
+  #     pdf: https://...
