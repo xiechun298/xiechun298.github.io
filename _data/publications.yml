@@ -95,6 +95,7 @@
   month: 10
   short: ICCV 2025
   highlight: true
+  selected: true
 
 - title: 'MGP-KAD: Multimodal geometric priors and Kolmogorov-Arnold decoder for single-view 3D reconstruction in complex scenes'
   authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
@@ -342,6 +343,7 @@
   links:
     paper: https://doi.org/10.1007/978-3-031-43999-5_74
     arxiv: https://arxiv.org/abs/2311.15087
+  selected: true
 
 - title: Vehicle localization in a completed city-scale 3D scene using aerial images and an on-board stereo camera
   authors: [Haihan Zhang, Chun Xie, Hisatoshi Toriya, Hidehiko Shishido, Itaru Kitahara]
