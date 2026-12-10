@@ -162,11 +162,10 @@ def convert_rm(it, me_name, aliases):
         # researchmap entries are often filed as "journal" even for conference papers
         ptype = "domestic" if (it.get("languages") or []) == ["jpn"] else "conference"
     entry = {"title": title, "authors": ", ".join(authors), "venue": venue}
-    m = re.search(r"\(([A-Z][A-Za-z]{1,9})(?:'?\s?(\d{2,4}))?\)", venue)
     if ptype == "preprint":
         entry["short"] = "SSRN" if "ssrn" in venue.lower() else "arXiv"
-    elif m and year:
-        entry["short"] = f"{m.group(1)} {year}"
+    elif paren_acronym(venue) and year:
+        entry["short"] = f"{paren_acronym(venue)} {year}"
     entry.update({"year": year, "type": ptype, "links": links})
     entry["_keys"] = {k for k in (arxiv or None, doi.lower() or None, it.get("rm:id"), norm_title(title)) if k}
     for alt in (it.get("paper_title") or {}).values():
@@ -178,6 +177,22 @@ def convert_rm(it, me_name, aliases):
 
 CONF_RE = re.compile(r"proceedings|conference|congress|symposium|workshop", re.I)
 CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
+
+
+def paren_acronym(venue):
+    """"... Technology (IWAIT) 2024" -> IWAIT, "(ISMAR-Adjunct)" -> ISMAR-Adjunct, "(ICCV2025)" -> ICCV."""
+    m = re.search(r"\(([A-Z][A-Za-z]*[A-Z][A-Za-z-]{0,12}?)(?:'?\s?\d{2,4})?\)", venue or "")
+    return m.group(1) if m else None
+
+
+def apply_abbreviations(e, table):
+    """Badge for venues without a known acronym, from publications.venue_abbreviations."""
+    if e.get("short") or not e.get("venue") or not e.get("year"):
+        return
+    for needle, abbr in (table or {}).items():
+        if needle.lower() in e["venue"].lower():
+            e["short"] = f"{abbr} {e['year']}"
+            return
 
 
 def rm_name(name):
@@ -220,6 +235,8 @@ def merge_into(base, e):
         base.setdefault("links", {}).setdefault(k, v)
     if not base.get("venue") and e.get("venue"):
         base["venue"] = e["venue"]
+    if not base.get("short") and e.get("short"):
+        base["short"] = e["short"]
     if base.get("type") == "other" and e.get("type") not in (None, "other"):
         base["type"] = e["type"]
 
@@ -245,6 +262,8 @@ def classify(p, venue_name):
     if is_arxiv_only:
         return "preprint"
     vtype = (p.get("publicationVenue") or {}).get("type")
+    if re.search(r"conference|symposium|workshop|congress", venue_name, re.I):
+        return "conference"
     if vtype in ("conference", "journal"):  # more reliable than publicationTypes
         return vtype
     if "Conference" in types:
@@ -275,7 +294,7 @@ def convert(p, me_id, me_name, top_venues):
         venue, short = "arXiv preprint", "arXiv"
     else:
         venue = venue_name
-        abbr = acronym(pv, p.get("venue"))
+        abbr = acronym(pv, p.get("venue")) or paren_acronym(venue)
         short = f"{abbr} {year}" if abbr and year else None
 
     links = {}
@@ -364,6 +383,7 @@ def main():
         print(f"researchmap: {added} papers not on Semantic Scholar added")
 
     for e in entries:
+        apply_abbreviations(e, pub_cfg.get("venue_abbreviations"))
         if top_venues and e.get("short") and e["short"].split()[0].upper() in {v.upper() for v in top_venues}:
             e["highlight"] = True
     entries = [e for e in entries if not any(matches(e, x) for x in excludes)]

@@ -44,6 +44,20 @@ publications:
   researchmap_permalink: "xiechun"
   # researchmap sections to include (add "presentations" to also list talks)
   researchmap_sections: [published_papers]
+  # Badge text for venues without a recognizable acronym: "part of the venue name": ABBREVIATION
+  venue_abbreviations:
+    "Workshop on Multimedia Content Analysis in Sports": MMSports
+    "Sport Sciences Research and Technology Support": icSPORTS
+    "AHFE International": AHFE
+    "Accessibility, Assistive Technology and Digital Environments": AHFE
+    "Applied Sciences": Appl. Sci.
+    "Journal of Imaging": J. Imaging
+    "Remote Sensing": Remote Sens.
+    "Diagnostics": Diagnostics
+    "Journal of Surgical Education": J. Surg. Educ.
+    "Transactions of the Virtual Reality Society of Japan": TVRSJ
+    "電子情報通信学会論文誌": 信学論
+    "Ad Hoc Networks": Ad Hoc Netw.
   # Venues whose badge is highlighted automatically
   highlight_venues: [CVPR, ICCV, ECCV, NeurIPS, ICLR, ICML, AAAI, IJCAI, MICCAI, SIGGRAPH, TPAMI, IJCV, TIP, TMI, MedIA]
 

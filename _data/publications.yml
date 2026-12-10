@@ -44,6 +44,7 @@
   type: conference
   links:
     paper: https://doi.org/10.1145/3841455.3841535
+  short: MMSports 2026
 - title: Estimation of Vertically Projected Pelvis Position from a Monocular Sports Image through Geometrical-Aware Feature
   authors: Shunzo Yamagishi, Shuto Ikegami, Chun Xie, T. Oyama, I. Kitahara
   venue: Proceedings of the 9th International ACM Workshop on Multimedia Content Analysis in Sports
@@ -51,6 +52,7 @@
   type: conference
   links:
     paper: https://doi.org/10.1145/3841455.3841524
+  short: MMSports 2026
 - title: 'MetaSSP: Enhancing Semi-supervised Implicit 3D Reconstruction through Meta-adaptive EMA and SDF-aware Pseudo-label Evaluation'
   authors: Luoxi Zhang, Chun Xie, I. Kitahara
   venue: International Conference on Electronics, Information and Communications
@@ -79,6 +81,7 @@
   type: conference
   links:
     paper: https://doi.org/10.5220/0015374800004981
+  short: icSPORTS 2026
 - title: Demonstration of Video Generation Using Generative AI to Support Exercise Movement Acquisition
   authors: Haruto Tomoda, Yuki Nagano, Chun Xie, I. Kitahara
   venue: Proceedings of the 14th International Congress on Sport Sciences Research and Technology Support
@@ -86,14 +89,7 @@
   type: conference
   links:
     paper: https://doi.org/10.5220/0015343600004981
-- title: 'CanonFuse3D: Reliability-Gated Fusion of Uncalibrated Dual-View 3D Human Pose Streams for Fast-Moving Athletes'
-  authors: Kaixu Chen, qingyu wang, Chun Xie, Eiichi Naito, Toshitaka Kimura, itaru kitahara
-  venue: SSRN preprint
-  short: SSRN
-  year: 2026
-  type: preprint
-  links:
-    paper: https://doi.org/10.2139/ssrn.7532382
+  short: icSPORTS 2026
 - title: 'Dual-S3D: Hierarchical Dual-Path Selective SSM-CNN for High-Fidelity Implicit Reconstruction'
   authors: Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, Itaru Kitahara
   venue: IEEE/CVF International Conference on Computer Vision (ICCV2025)
@@ -117,6 +113,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/app15168830
+  short: Appl. Sci. 2025
 - title: 'SV-DRR: High-Fidelity Novel View X-Ray Synthesis Using Diffusion Model'
   authors: Chun Xie, Y. Yoshii, I. Kitahara
   venue: International Conference on Medical Image Computing and Computer-Assisted Intervention
@@ -136,6 +133,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/jimaging11070246
+  short: J. Imaging 2025
 - title: Knowledge Calibration Distillation
   authors: Chun Xie, Huimin Tong, Guoxi Xu, Yipeng Chen, Li Luking, Yiwei Chen
   venue: 2025 IEEE International Conference on Multimedia and Expo (ICME)
@@ -151,6 +149,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/app15126881
+  short: Appl. Sci. 2025
 - title: A Gaze Guidance Method in Autonomous Vehicles through Gamification
   authors: Ming-Song Guo, Chun Xie, I. Kitahara
   venue: Asia Pacific Workshop on Mixed and Augmented Reality
@@ -182,6 +181,7 @@
   type: conference
   links:
     paper: https://doi.org/10.54941/ahfe1006331
+  short: AHFE 2025
 - title: 'M3D: Dual-Stream Selective State Spaces and Depth-Driven Framework for High-Fidelity Single-View 3D Reconstruction'
   authors: Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, I. Kitahara
   venue: arXiv preprint
@@ -231,6 +231,7 @@
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018893
+  short: IWAIT 2024
 - title: 3D reconstruction for pipe-shaped object using an omnidirectional camera and a spherical mirror
   authors: Yuya Hiruta, Chun Xie, Yutaka Odawara, Keita Matsuo, Youhei Kawamura, I. Kitahara
   venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
@@ -238,6 +239,7 @@
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018241
+  short: IWAIT 2024
 - title: Estimation of mitt movement trajectory in catcher framing from baseball video
   authors: Yamato Kanno, Chun Xie, Hidehiko Shishido, Y. Kameda, I. Kitahara
   venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
@@ -245,6 +247,7 @@
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018717
+  short: IWAIT 2024
 - title: Complementary depth integration using convolutional autoencoder
   authors: Mitsuhiro Murata, Chun Xie, Hidehiko Shishido, Takeshi Endo, I. Kitahara
   venue: International Workshop on Advanced Imaging Technology (IWAIT) 2024
@@ -252,6 +255,7 @@
   type: conference
   links:
     paper: https://doi.org/10.1117/12.3018718
+  short: IWAIT 2024
 - title: 2D-3D Registration Method for X-Ray Image Using 3D Reconstruction based on Deep Neural Network
   authors: Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara
   venue: The 8th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC2024)
@@ -273,6 +277,7 @@
   type: journal
   links:
     paper: https://doi.org/10.1016/j.jsurg.2023.12.003
+  short: J. Surg. Educ. 2024
 - title: A Player Position Tracking Method Based on a Wide-Area Pan-Tilt-Zoom Video
   authors: Shunzo Yamagishi, Chun Xie, Hidehiko Shishido, I. Kitahara
   venue: International Congress on Sport Sciences Research and Technology Support
@@ -296,6 +301,7 @@
   type: other
   links:
     paper: https://doi.org/10.54941/ahfe1004609
+  short: AHFE 2024
 - title: X-Ray to CT Rigid Registration Using Scene Coordinate Regression
   authors: Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Y. Yoshii, I. Kitahara
   venue: International Conference on Medical Image Computing and Computer-Assisted Intervention
@@ -321,6 +327,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/rs15153871
+  short: Remote Sens. 2023
 - title: A 3D Estimation Method Using an Omnidirectional Camera and a Spherical Mirror
   authors: Yuya Hiruta, Chun Xie, Hidehiko Shishido, I. Kitahara
   venue: Applied Sciences
@@ -328,6 +335,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/app13148348
+  short: Appl. Sci. 2023
 - title: A Method for Completing Missing 3D Point Cloud Reconstructed from Aerial Multi-View Images Using Self-Attention Mechanism
   authors: Takenobu Kiyama, Chun Xie, Hidehiko Shishido, Hisatoshi Toriya, I. Kitahara
   venue: IEEE International Geoscience and Remote Sensing Symposium
@@ -343,6 +351,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/diagnostics13061141
+  short: Diagnostics 2023
 - title: 3D Reconstruction of Wrist Bones from C-Arm Fluoroscopy Using Planar Markers
   authors: Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Y. Yoshii, I. Kitahara
   venue: Diagnostics
@@ -350,6 +359,7 @@
   type: journal
   links:
     paper: https://doi.org/10.3390/diagnostics13020330
+  short: Diagnostics 2023
 - title: A Sketch Correction Method for Symmetric Structures based on Two-Point Perspective
   authors: Chun Xie, Siqi Dong, Hidehiko Shishido, I. Kitahara
   venue: Global Conference on Consumer Electronics
@@ -386,6 +396,7 @@
 - title: Omnidirectional Neural Radiance Field for Immersive Experience
   authors: Qiao-Ge Li, Itsuki Ueda, Chun Xie, Hidehiko Shishido, I. Kitahara
   venue: 2022 IEEE Conference on Virtual Reality and 3D User Interfaces Abstracts and Workshops (VRW)
+  short: VRW 2022
   year: 2022
   type: conference
   links:
@@ -412,11 +423,13 @@
   type: journal
   links:
     paper: https://doi.org/10.18974/TVRSJ.25.2_138
+  short: TVRSJ 2020
 - title: A Projector Calibration Method Using a Mobile Camera for Projection Mapping System
   authors: Chun Xie, Hidehiko Shishido, Y. Kameda, I. Kitahara
   venue: 2019 IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)
+  short: ISMAR-Adjunct 2019
   year: 2019
-  type: journal
+  type: conference
   links:
     paper: https://doi.org/10.1109/ISMAR-Adjunct.2019.00-33
 - title: The Effect of Hanger Reflex on Virtual Reality Redirected Walking
@@ -432,6 +445,7 @@
   venue: 電子情報通信学会論文誌A
   year: 2019
   type: journal
+  short: 信学論 2019
 - title: A Calibration Method of Floor Projection System for Learning Aids at School Gym
   authors: Chun Xie, Hidehiko Shishido, Mika Oki, Y. Kameda, Kenji Suzuki, I. Kitahara
   venue: International Conference on Image Processing, Applications and Systems
@@ -463,3 +477,4 @@
   type: journal
   links:
     paper: https://doi.org/10.1016/j.adhoc.2010.12.001
+  short: Ad Hoc Netw. 2013

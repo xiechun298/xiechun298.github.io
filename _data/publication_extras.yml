@@ -50,6 +50,8 @@ overrides:
 exclude:
   # Different co-authors from all other papers; most likely another "Chun Xie". Delete this line if it is yours.
   - "Object Tracking Method based on 3D Cartoon Animation in Broadcast Soccer Videos"
+  # SSRN preprint of the ACM MMSports workshop paper "CanonFuse3D" (kept: the workshop version)
+  - "CanonFuse3D: Reliability-Gated Fusion of Uncalibrated Dual-View 3D Human Pose Streams for Fast-Moving Athletes"
 
 # Papers Semantic Scholar does not have at all (e.g. domestic conferences).
 # Same format as entries in _data/publications.yml.

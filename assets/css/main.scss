@@ -194,11 +194,12 @@ h2 {
 /* ---------- Publications ---------- */
 .pubs { list-style: none; padding: 0; margin: 0; }
 .pub {
-  display: grid; grid-template-columns: 108px 1fr; gap: 16px;
+  display: grid; grid-template-columns: 124px 1fr; gap: 16px;
   padding: 18px 0; border-bottom: 1px solid var(--line);
 }
 .pub:last-child { border-bottom: 0; }
 .pub-badge-col { padding-top: 2px; }
+.pub-badge-col .badge { white-space: normal; max-width: 100%; line-height: 1.35; }
 .pub-title { font-weight: 600; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; }
 .pub-title a { color: var(--fg); }
 .pub-title a:hover { color: var(--accent); }
