@@ -1,6 +1,7 @@
 # ------------------------------------------------------------
 #  Recent projects shown on the homepage (in this order).
-#  image: path under assets/img/projects/ (wide images look best)
+#  image: path under assets/img/projects/ (about 4:3, cropped tight; shown uncropped)
+#  image_bg: optional background colour around the image (default white), e.g. "#000"
 #  tags:  short keywords shown as chips
 #  links: any of project / paper / arxiv / code / demo / video
 # ------------------------------------------------------------
@@ -35,6 +36,7 @@
 - title: SV-DRR
   subtitle: High-Fidelity Novel View X-Ray Synthesis Using Diffusion Model
   image: /assets/img/projects/sv-drr.jpg
+  image_bg: "#000"
   venue: MICCAI 2025
   description: >-
     Synthesizes X-ray images from novel viewpoints given a single real X-ray, without the CT

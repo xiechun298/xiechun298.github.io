@@ -154,10 +154,13 @@ h2 {
 }
 .project:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
 .project-media {
-  background: #fff; display: grid; place-items: center;
-  padding: 18px; border-right: 1px solid var(--line);
+  position: relative; display: block; min-height: 260px;
+  background: #fff; border-right: 1px solid var(--line); overflow: hidden;
 }
-.project-media img { width: 100%; max-height: 300px; object-fit: contain; }
+.project-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; object-position: center;
+}
 .project-body { padding: 20px 24px 22px; min-width: 0; }
 .project h3 {
   font-family: var(--serif); font-weight: 500; font-size: 24px;
@@ -269,7 +272,7 @@ h2 {
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .project { grid-template-columns: 1fr; }
-  .project-media { border-right: 0; border-bottom: 1px solid var(--line); }
+  .project-media { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; aspect-ratio: 4 / 3; }
   .cv { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (max-width: 600px) {

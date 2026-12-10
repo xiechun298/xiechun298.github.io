@@ -61,7 +61,7 @@ layout: default
     {%- for p in site.data.projects %}
     {%- assign main = p.links.project | default: p.links.paper | default: p.links.code %}
     <article class="project">
-      <a class="project-media" href="{{ main }}" tabindex="-1" aria-hidden="true">
+      <a class="project-media" href="{{ main }}"{% if p.image_bg %} style="background:{{ p.image_bg }}"{% endif %} tabindex="-1" aria-hidden="true">
         <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
       </a>
       <div class="project-body">
