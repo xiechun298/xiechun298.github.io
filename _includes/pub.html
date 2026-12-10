@@ -8,7 +8,12 @@
   <div class="pub-body">
     {%- assign primary = p.links.project | default: p.links.paper | default: p.links.arxiv %}
     <p class="pub-title">{% if primary %}<a href="{{ primary }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
-    <p class="pub-authors">{{ p.authors | replace: me, me_bold }}</p>
+    {%- assign authors_html = p.authors | replace: me, me_bold %}
+    {%- for alias in site.author.name_aliases %}
+      {%- assign alias_bold = "<strong>" | append: alias | append: "</strong>" %}
+      {%- assign authors_html = authors_html | replace: alias, alias_bold %}
+    {%- endfor %}
+    <p class="pub-authors">{{ authors_html }}</p>
     <p class="pub-venue">{% if p.venue and p.venue != "" %}<em>{{ p.venue }}</em>, {% endif %}{{ p.year }}{% if p.note %} <span class="pub-note">{{ p.note }}</span>{% endif %}</p>
     <div class="btns">
       {% include link-buttons.html links=p.links %}

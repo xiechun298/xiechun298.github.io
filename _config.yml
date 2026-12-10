@@ -15,6 +15,8 @@ author:
   affiliation: University of Tsukuba
   affiliation_url: https://www.tsukuba.ac.jp/en/
   location: Tsukuba, Ibaraki, Japan
+  # Other spellings of your name in author lists (e.g. Japanese/Chinese notation); shown bold as author.name
+  name_aliases: []
   # Put a photo at assets/img/profile.jpg and set the path here.
   # Leave empty to show the "CX" monogram instead.
   avatar: /assets/img/profile.jpg
@@ -38,6 +40,10 @@ publications:
   # Number at the end of your author page URL: https://www.semanticscholar.org/author/<name>/<ID>
   # Leave empty to keep _data/publications.yml as it is.
   semantic_scholar_id: "143975466"
+  # researchmap ID: the part after https://researchmap.jp/ on your profile page. Leave empty to skip.
+  researchmap_permalink: ""
+  # researchmap sections to include (add "presentations" to also list talks)
+  researchmap_sections: [published_papers]
   # Venues whose badge is highlighted automatically
   highlight_venues: [CVPR, ICCV, ECCV, NeurIPS, ICLR, ICML, AAAI, IJCAI, MICCAI, SIGGRAPH, TPAMI, IJCV, TIP, TMI, MedIA]
 
