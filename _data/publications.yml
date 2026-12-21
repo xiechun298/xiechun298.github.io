@@ -724,3 +724,15 @@
   short: SUI 2016
   links:
     paper: https://doi.org/10.1145/2983310.2989183
+
+# auto-added 2026-12-21 from Semantic Scholar / researchmap — please check
+- title: Observer-Guided Camerawork Generation for Free-Viewpoint Concert Video
+  authors: [Chun Xie, Ryotaro Seya, I. Kitahara]
+  type: conference
+  venue: 2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)
+  pages: 194-198
+  year: 2026
+  month: 10
+  short: GCCE 2026
+  links:
+    paper: https://doi.org/10.1109/GCCE70022.2026.11819737
