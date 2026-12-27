@@ -736,3 +736,14 @@
   short: GCCE 2026
   links:
     paper: https://doi.org/10.1109/GCCE70022.2026.11819737
+
+# auto-added 2026-12-27 from Semantic Scholar / researchmap — please check
+- title: 'TECU-Net: Target-Time Event Conditioning and Color Unmixing for Intra-Exposure Image Reconstruction'
+  authors: [Xing-Zhen Song, Chun Xie, Qing-Yu Wang, Kai-Hang Zhang, Masato Tsukada]
+  type: preprint
+  venue: arXiv preprint arXiv:2612.39141
+  year: 2026
+  month: 12
+  short: arXiv
+  links:
+    arxiv: https://arxiv.org/abs/2612.39141
