@@ -738,10 +738,10 @@
 
 - title: 'TECU-Net: Target-Time Event Conditioning and Color Unmixing for Intra-Exposure Image Reconstruction'
   authors: [Xingzhen Song, Chun Xie, Qingyu Wang, Kaihang Zhang, Masato Tsukada]
-  type: preprint
-  venue: arXiv preprint arXiv:2612.39141
-  year: 2026
-  month: 12
-  short: arXiv
+  type: conference
+  venue: Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)
+  year: 2027
+  short: VISAPP 2027
+  note: (short paper, to appear)
   links:
     arxiv: https://arxiv.org/abs/2612.39141

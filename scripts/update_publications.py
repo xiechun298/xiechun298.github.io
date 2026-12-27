@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Append NEW papers from Semantic Scholar + researchmap to _data/publications.yml.
 
-_data/publications.yml is the hand-maintained database. This script never edits or
-re-orders existing entries: it only appends papers it has never seen before.
+_data/publications.yml is the hand-maintained database. This script appends papers it has
+never seen before, and turns arXiv entries into the conference/journal version once they are
+accepted or published. It never touches any other entry.
 
   * scripts/seen_ids.json remembers every paper ever fetched (Semantic Scholar paperId,
     researchmap id, DOI, arXiv id, title). A paper whose ids are already there is
     skipped, so papers you delete from the database are not added back.
   * A fetched paper that matches an entry already in the database (by DOI, arXiv id
     or title) is also skipped.
-  * Preprints in the database that were accepted or published are only reported
-    (NOTICES_FILE, turned into a GitHub issue by the workflow); you edit the entry.
+  * Every change to an arXiv entry is reported (NOTICES_FILE, turned into a GitHub issue by
+    the workflow). Uncertain matches are reported without changing the entry.
 
 Usage:  python3 scripts/update_publications.py          # append new papers
         python3 scripts/update_publications.py --init   # mark everything fetched now as seen
@@ -302,6 +303,8 @@ def to_entry(c, cfg):
 # ---------------------------------------------------------------- preprints that got published
 CROSSREF = "https://api.crossref.org/works"
 CROSSREF_TYPES = {"proceedings-article": "conference", "book-chapter": "conference", "journal-article": "journal"}
+PENDING = "to appear"  # in `note`: accepted, but the official record is not out yet
+VENUE_YEAR_RE = re.compile(r"\b([A-Z][A-Za-z]*[A-Z])[ ']*(20\d\d)\b")  # "VISAPP 2027", "MICCAI2025"
 ACCEPTED_RE = re.compile(r"\b(accepted|to appear|will (be )?appear(ed)?|published|camera[- ]ready)\b[^.;|]*", re.I)
 
 
@@ -311,12 +314,14 @@ def from_crossref(m):
     if not typ or not m.get("title"):
         return None
     date = ((m.get("published") or {}).get("date-parts") or [[None]])[0]
+    event = (((m.get("event") or {}).get("start") or {}).get("date-parts") or [[None]])[0]
     venue = (m.get("container-title") or [""])[-1]
     springer = re.search(r"– ([A-Z][A-Za-z]*[A-Z]) \d{4}", venue)  # "Computer Vision – ACCV 2024"
     return {
         "title": m["title"][0], "type": typ, "venue": venue,
         "authors": [rm_name(f"{a.get('given', '')} {a.get('family', '')}") for a in m.get("author") or []],
-        "year": date[0], "month": date[1] if len(date) > 1 else None, "pages": m.get("page"),
+        "year": date[0], "month": date[1] if len(date) > 1 else event[1] if len(event) > 1 and event[0] == date[0] else None,
+        "pages": (m.get("page") or "").replace("-", "–") or None,
         "volume": m.get("volume") if typ == "journal" else None,
         "number": m.get("issue") if typ == "journal" else None,
         "acronym": springer.group(1) if springer else paren_acronym(venue) or paren_acronym((m.get("event") or {}).get("name")), "doi": m["DOI"],
@@ -324,83 +329,134 @@ def from_crossref(m):
 
 
 def find_published(e, arxiv, s2):
-    """The published version of preprint entry `e`, or None."""
+    """(published version of entry `e` or None, is it certain enough to edit the entry?)"""
+    families = {a.split()[-1].lower() for a in e["authors"]}
+
+    def similar(c):
+        return difflib.SequenceMatcher(None, norm(c["title"]), norm(e["title"])).ratio()
+
+    def same_authors(c):
+        return len(families & {a.split()[-1].lower() for a in c["authors"] if a}) * 2 >= len(families)
+
     doi = arxiv.get("doi") or (s2 or {}).get("doi")
     if doi:
         try:
-            return from_crossref(get_json(f"{CROSSREF}/{urllib.parse.quote(doi)}")["message"])
+            c = from_crossref(get_json(f"{CROSSREF}/{urllib.parse.quote(doi)}")["message"])
+            return c, bool(c) and same_authors(c) and (bool(arxiv.get("doi")) or similar(c) >= 0.6)
         except urllib.error.HTTPError as err:
             if err.code != 404:  # 404: DOI registered elsewhere (e.g. JaLC)
                 raise
     else:
         q = urllib.parse.urlencode({"query.bibliographic": e["title"], "rows": 5})
-        families = {a.split()[-1].lower() for a in e["authors"]}
         for m in get_json(f"{CROSSREF}?{q}")["message"]["items"]:
             c = from_crossref(m)
-            if (c and c["year"] and abs(c["year"] - e["year"]) <= 2
-                    and difflib.SequenceMatcher(None, norm(c["title"]), norm(e["title"])).ratio() >= 0.95
-                    and len(families & {a.split()[-1].lower() for a in c["authors"] if a}) * 2 >= len(families)):
-                return c
-    return s2 if s2 and s2["type"] in ("conference", "journal") else None
+            if c and c["year"] and abs(c["year"] - e["year"]) <= 2 and similar(c) >= 0.95 and same_authors(c):
+                return c, True
+    # Semantic Scholar alone often has the wrong venue, so this is never certain.
+    return (s2, False) if s2 and s2["type"] in ("conference", "journal") else (None, False)
 
 
-def published_entry(e, c, cfg, known):
-    """Entry `e` rewritten as its published version `c`, keeping the hand-made fields."""
+def known_venue(acronym, db):
+    """Venue name already used in the database for this conference (ignoring ones tied to a year or edition)."""
+    return next((e["venue"] for e in db if e.get("type") == "conference" and acronym
+                 and str(e.get("venue")).endswith(f"({acronym})") and not re.search(r"\d", e["venue"].replace("3D", ""))), None)
+
+
+def rewrite_entry(e, c, cfg, db, known, note=None):
+    """Entry `e` with the bibliographic data of `c`; links, `selected` and other hand-made fields are kept."""
+    if e["type"] != "preprint" and not c.get("acronym"):
+        c = {**c, "acronym": str(e.get("short") or "").split(" ")[0] or None}
+    if c["type"] == "conference":
+        c = {**c, "venue": known_venue(c.get("acronym"), db) or re.sub(r"^(?=20\d\d )", "Proceedings of the ", c["venue"])}
     new = to_entry(c, cfg)
     if norm(new["title"]) == norm(e["title"]):
         new["title"] = e["title"]
     new["authors"] = [canonical_name(a, known) for a in c["authors"]] or e["authors"]
-    new["links"] = {**(new.get("links") or {}), **(e.get("links") or {})}
+    links = {**(new.pop("links", None) or {}), **(e.get("links") or {})}
     replaced = {"title", "authors", "type", "venue", "volume", "number", "article", "pages", "year", "month",
                 "short", "highlight", "doi", "note", "links", "bibtex"}
-    links = new.pop("links")
-    return {**new, **{k: v for k, v in e.items() if k not in replaced}, "links": links}
+    new.update({k: v for k, v in e.items() if k not in replaced})
+    if note:
+        new["note"] = note
+    new["links"] = links
+    others = {bib_key(x) for x in db if x is not e}
+    base, suffix = bib_key(new), "b"
+    while bib_key(new) in others:
+        new["bibkey"] = base + suffix
+        suffix = chr(ord(suffix) + 1)
+    return new
 
 
-def preprint_notices(db, s2, cfg, known, seen):
-    """Markdown notices for database preprints that were accepted or published. Never edits the database.
+def replace_in_db(aid, new):
+    """Replace the text of the entry with arXiv id `aid`; all other lines stay as they are."""
+    text = open(DB, encoding="utf-8").read()
+    before = yaml.safe_load(text)
+    blocks = [m for m in re.finditer(r"^- .*\n(?:[ ].*\n?)*", text, re.M) if re.search(rf"arxiv\.org/abs/{re.escape(aid)}\b", m.group(0))]
+    if len(blocks) != 1:
+        return False
+    text = text[:blocks[0].start()] + entry_yaml(new) + text[blocks[0].end():]
+    after = yaml.safe_load(text)
+    if len(after) != len(before) or sum(x != y for x, y in zip(before, after)) != 1:
+        return False
+    with open(DB, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
 
-    Each finding is reported once: its id is added to `seen`.
+
+def update_preprints(db, s2, cfg, known, seen):
+    """Turn arXiv entries into their accepted / published version. Returns Markdown notices.
+
+    Each finding is handled once (its id is added to `seen`), so an entry you change back stays as you left it.
     """
-    preprints = {}
+    entries = {}
     for e in db:
         m = re.search(r"arxiv\.org/abs/([\d.]+\d)", str((e.get("links") or {}).get("arxiv")))
-        if e.get("type") == "preprint" and m:
-            preprints[m.group(1)] = e
-    if not preprints:
+        if m and (e.get("type") == "preprint" or PENDING in str(e.get("note"))):
+            entries[m.group(1)] = e
+    if not entries:
         return []
     try:
-        meta = arxiv_meta(list(preprints))
+        meta = arxiv_meta(list(entries))
     except (urllib.error.URLError, ET.ParseError, TimeoutError) as err:
         print(f"::warning::arXiv unavailable ({err}); checking preprints without it")
         meta = {}
     notices = []
-    for aid, e in preprints.items():
+    for aid, e in entries.items():
         ax = meta.get(aid) or {}
         match = next((c for c in s2 if c["keys"] & {aid, norm(e["title"])}), None)
         try:
-            pub = find_published(e, ax, match)
+            pub, certain = find_published(e, ax, match)
         except (urllib.error.URLError, TimeoutError) as err:
             print(f"::warning::Could not check {e['title']!r} on Crossref ({err})")
             continue
         text = ax.get("journal_ref") or ax.get("comment") or ""
-        hit = ACCEPTED_RE.search(text)
         if pub:
             key = f"published:{aid}:{(pub.get('doi') or norm(pub['venue'])).lower()}"
-            where = f"https://doi.org/{pub['doi']}" if pub.get("doi") else pub["venue"]
-            head, new = f"**Published:** {where}", published_entry(e, pub, cfg, known)
-        elif ax.get("journal_ref") or hit:
+            why = "Published: " + (f"https://doi.org/{pub['doi']}" if pub.get("doi") else pub["venue"])
+            new = rewrite_entry(e, pub, cfg, db, known)
+        elif e["type"] == "preprint" and (ax.get("journal_ref") or ACCEPTED_RE.search(text)):
             key = f"accepted:{aid}:{norm(text)}"
-            note = hit.group(0).strip() if hit else text
-            head = f"**Accepted**, according to arXiv: `{text.replace('`', '')}`"
-            new = {**e, "note": f"({note[0].lower() + note[1:]})"}
+            why = f"Accepted, according to arXiv: `{text.replace('`', '')}`"
+            conf = set(VENUE_YEAR_RE.findall(text))
+            certain = len(conf) == 1 and not re.search(r"workshop|findings|journal|transactions", text, re.I)
+            new = None
+            if certain:
+                acronym, year = conf.pop()
+                short_paper = "short paper, " if re.search(r"short paper", text, re.I) else ""
+                new = rewrite_entry(e, {"title": e["title"], "authors": e["authors"], "type": "conference", "venue": acronym,
+                                        "acronym": acronym, "year": int(year)}, cfg, db, known, f"({short_paper}{PENDING})")
         else:
             continue
         if key in seen:
             continue
         seen.add(key)
-        print(f"Preprint update: {e['title']} -> {key}")
-        notices.append(f"### {e['title']}\n\n{head}\n\nSuggested entry:\n\n```yaml\n{entry_yaml(new)}```\n")
+        done = certain and replace_in_db(aid, new)
+        if done:
+            db[next(i for i, x in enumerate(db) if x is e)] = new
+        print(f"{'Updated' if done else 'Please check'}: {e['title']} -> {key}")
+        status = "**The entry was updated automatically:**" if done else "**The entry was NOT changed**, because this needs your check."
+        code = f"\n\n```yaml\n{entry_yaml(new)}```" if new else ""
+        notices.append(f"### {e['title']}\n\n{why}\n\n{status}{code}\n")
     return notices
 
 
@@ -488,7 +544,7 @@ def main():
         bib_keys.add(key)
         added.append(e)
 
-    notices = [] if init else preprint_notices(db, candidates, cfg, known, seen)
+    notices = [] if init else update_preprints(db, candidates, cfg, known, seen)
 
     if added:
         stamp = datetime.date.today().isoformat()

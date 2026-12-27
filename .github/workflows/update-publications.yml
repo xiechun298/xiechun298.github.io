@@ -53,6 +53,8 @@ jobs:
           git add _data/publications.yml scripts/seen_ids.json
           if [ -s "${{ runner.temp }}/added.txt" ]; then
             git commit -m "Add new publications" -m "$(cat '${{ runner.temp }}/added.txt')"
+          elif ! git diff --cached --quiet -- _data/publications.yml; then
+            git commit -m "Update arXiv entries that were accepted or published"
           else
             git commit -m "Update list of seen publication ids"
           fi
@@ -109,12 +111,10 @@ jobs:
             exit 0
           fi
           {
-            echo "The database was not changed. If the information is right, replace the old entry with the suggested one."
-            echo
             cat "$NOTICES_FILE"
             echo
             echo "- [Edit the database](https://github.com/$GH_REPO/edit/main/_data/publications.yml)"
             echo
-            echo "Each finding is reported only once. Close this issue when done."
+            echo "Each finding is handled only once, so your own corrections are kept. Close this issue when done."
           } > "$BODY_FILE"
           gh issue create --title "Preprints accepted or published: $(grep -c '^### ' "$NOTICES_FILE")" --body-file "$BODY_FILE" --assignee "$OWNER"

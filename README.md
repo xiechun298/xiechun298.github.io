@@ -28,8 +28,8 @@ newest first. The field list is at the top of the file.
 New papers are detected automatically: the GitHub Action `.github/workflows/update-publications.yml`
 runs `scripts/update_publications.py` every Monday (or via Actions → *Update publications* → *Run workflow*).
 It fetches your papers from Semantic Scholar and researchmap (`_config.yml` → `publications`) and
-**only appends papers it has never seen**, marked `# auto-added ... please check`. It never changes
-existing entries. Every paper ever fetched is remembered in `scripts/seen_ids.json`, so a paper you
+**only appends papers it has never seen**, marked `# auto-added ... please check`. The only entries it
+changes are arXiv ones (see below). Every paper ever fetched is remembered in `scripts/seen_ids.json`, so a paper you
 delete from the database is not added back. After an auto-add, check the new entry
 (names, venue, pages) and remove the comment line.
 
@@ -40,9 +40,15 @@ entries still marked `please check`, use *Run workflow* with the *notify* box ti
 Author names of new papers are taken from the publisher (Crossref) or arXiv, then matched to the spelling
 already used in the database (`I. Kitahara` → `Itaru Kitahara`), so the database itself defines the standard.
 
-The Action also checks the arXiv preprints in the database (`type: preprint`) against arXiv, Semantic Scholar
-and Crossref. When one was accepted or published it opens an issue with a ready-to-paste entry. It never
-edits the entry itself, and reports each finding once.
+The Action also turns arXiv entries (`type: preprint`) into the official version:
+
+- **Accepted** (the arXiv comment names one conference and year, e.g. "accepted at VISAPP 2027"): the entry becomes
+  a conference paper with the note `(to appear)`.
+- **Published** (found on Crossref through the DOI or title): venue, date, pages and DOI link are filled in and
+  `(to appear)` is removed. Links, `selected` and the arXiv link are kept.
+
+Each change is reported in an issue. Unclear cases (workshops, venue known only from Semantic Scholar, no year)
+are reported without changing the entry. Each finding is handled once, so your own corrections are kept.
 
 Since 2026-12-21 the researchmap API only accepts registered IP addresses, so the Action currently gets
 new papers from Semantic Scholar only (it logs a warning and carries on). researchmap is used again
