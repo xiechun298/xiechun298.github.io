@@ -725,7 +725,6 @@
   links:
     paper: https://doi.org/10.1145/2983310.2989183
 
-# auto-added 2026-12-21 from Semantic Scholar / researchmap — please check
 - title: Observer-Guided Camerawork Generation for Free-Viewpoint Concert Video
   authors: [Chun Xie, Ryota Seya, Itaru Kitahara]
   type: conference
@@ -737,7 +736,6 @@
   links:
     paper: https://doi.org/10.1109/GCCE70022.2026.11819737
 
-# auto-added 2026-12-27 from Semantic Scholar / researchmap — please check
 - title: 'TECU-Net: Target-Time Event Conditioning and Color Unmixing for Intra-Exposure Image Reconstruction'
   authors: [Xingzhen Song, Chun Xie, Qingyu Wang, Kaihang Zhang, Masato Tsukada]
   type: preprint
