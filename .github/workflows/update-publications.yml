@@ -16,7 +16,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
   issues: write
 
 concurrency:
@@ -43,9 +42,7 @@ jobs:
           NOTICES_FILE: ${{ runner.temp }}/notices.md
         run: python scripts/update_publications.py
 
-      - name: Commit and rebuild site if changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit if changed (the push rebuilds the site)
         run: |
           if git diff --quiet; then
             echo "Publication list unchanged."
@@ -60,8 +57,6 @@ jobs:
             git commit -m "Update list of seen publication ids"
           fi
           git push
-          # Pushes made with GITHUB_TOKEN may not trigger a Pages build, so request one.
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
 
       # Opening an issue assigned to the repository owner makes GitHub notify them.
       - name: Notify owner about new publications
