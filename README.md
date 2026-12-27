@@ -28,7 +28,7 @@ newest first. The field list is at the top of the file.
 New papers are detected automatically: the GitHub Action `.github/workflows/update-publications.yml`
 runs `scripts/update_publications.py` every Monday (or via Actions → *Update publications* → *Run workflow*).
 It fetches your papers from Semantic Scholar and researchmap (`_config.yml` → `publications`) and
-**only appends papers it has never seen**, marked `# auto-added ... please check`. The only entries it
+**only adds papers it has never seen**, marked `# auto-added ... please check`. The only entries it
 changes are arXiv ones (see below). Every paper ever fetched is remembered in `scripts/seen_ids.json`, so a paper you
 delete from the database is not added back. After an auto-add, check the new entry
 (names, venue, pages) and remove the comment line.
@@ -49,6 +49,8 @@ The Action also turns arXiv entries (`type: preprint`) into the official version
 
 Each change is reported in an issue. Unclear cases (workshops, venue known only from Semantic Scholar, no year)
 are reported without changing the entry. Each finding is handled once, so your own corrections are kept.
+
+The Action keeps the file sorted by year and month, newest first, so you can add an entry anywhere in it.
 
 Since 2026-12-21 the researchmap API only accepts registered IP addresses, so the Action currently gets
 new papers from Semantic Scholar only (it logs a warning and carries on). researchmap is used again

@@ -2,9 +2,12 @@
 #  Publication database — the single source of truth for the site.
 #  Edit freely: entries are shown in IEEE style, newest first (by year, then month).
 #
-#  A weekly GitHub Action looks for NEW papers on Semantic Scholar and researchmap
-#  and appends them at the end of this file (marked "auto-added"); it never changes
-#  or re-adds existing entries, and papers you delete here stay deleted.
+#  A weekly GitHub Action adds NEW papers (marked "auto-added") and turns arXiv entries into
+#  the conference/journal version once accepted or published. It does not change other
+#  entries, and papers you delete here stay deleted.
+#
+#  Entries are sorted by year and month, newest first. You can add an entry anywhere:
+#  the Action moves it to its place (comments directly above an entry move with it).
 #
 #  Fields
 #    title, authors (list), year            required
@@ -19,514 +22,15 @@
 #    bibtex    full BibTeX entry, replaces the auto-generated one
 # ------------------------------------------------------------
 
-- title: Accelerating surgical skill acquisition by using multi-view bullet-time video generation
-  authors: [Yinghao Wang, Chun Xie, Koichiro Kumano, Daichi Kitaguchi, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara]
-  type: journal
-  venue: Applied Sciences
-  volume: 15
-  number: 16
-  article: '8830'
-  year: 2025
-  month: 8
-  doi: 10.3390/app15168830
-  short: Appl. Sci. 2025
-  links:
-    paper: https://doi.org/10.3390/app15168830
-
-- title: 'DP-AMF: Depth-prior–guided adaptive multi-modal and global–local fusion for single-view 3D reconstruction'
-  authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
-  type: journal
-  venue: Journal of Imaging
-  volume: 11
-  number: 7
-  article: '246'
-  year: 2025
-  month: 7
-  doi: 10.3390/jimaging11070246
-  short: J. Imaging 2025
-  links:
-    paper: https://doi.org/10.3390/jimaging11070246
-
-- title: 'BrushGaussian: Brushstroke-based stylization for 3D Gaussian splatting'
-  authors: [Zhi-Zheng Xiang, Chun Xie, Itaru Kitahara]
-  type: journal
-  venue: Applied Sciences
-  volume: 15
-  number: 12
-  article: '6881'
-  year: 2025
-  month: 6
-  doi: 10.3390/app15126881
-  short: Appl. Sci. 2025
-  links:
-    paper: https://doi.org/10.3390/app15126881
-
-- title: 'Free-viewpoint video in open surgery: Development of Surgical Arena 360'
-  authors: [Daichi Kitaguchi, Koichiro Kumano, Ryotaro Takatsuki, Chun Xie, Shinji Hashimoto, Yoshimasa Akashi, Itaru Kitahara, Tatsuya Oda]
-  type: journal
-  venue: Journal of Surgical Education
-  volume: 81
-  number: 3
-  pages: 326–329
-  year: 2024
-  month: 3
-  short: J. Surg. Educ. 2024
-  links:
-    paper: https://doi.org/10.1016/j.jsurg.2023.12.003
-
-- title: 2D-3D registration method for X-ray image using 3D reconstruction based on deep neural network
-  authors: [Pragyan Shrestha, Chun Xie, Yuichi Yoshii, Itaru Kitahara]
-  type: journal
-  venue: IIEEJ Transactions on Image Electronics and Visual Computing
-  volume: 12
-  number: 2
-  pages: 60–67
-  year: 2024
-  month: 12
-  short: IIEEJ TIEVC 2024
-  bibkey: shrestha20242d3dtievc
-
-- title: 'Dual-S3D: Hierarchical dual-path selective SSM-CNN for high-fidelity implicit reconstruction'
-  authors: [Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, Itaru Kitahara]
+- title: 'TECU-Net: Target-Time Event Conditioning and Color Unmixing for Intra-Exposure Image Reconstruction'
+  authors: [Xingzhen Song, Chun Xie, Qingyu Wang, Kaihang Zhang, Masato Tsukada]
   type: conference
-  venue: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)
-  pages: 25104–25113
-  year: 2025
-  month: 10
-  short: ICCV 2025
-  highlight: true
-  selected: true
-
-- title: 'MGP-KAD: Multimodal geometric priors and Kolmogorov-Arnold decoder for single-view 3D reconstruction in complex scenes'
-  authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the IEEE International Conference on Image Processing (ICIP)
-  pages: 1564–1569
-  year: 2025
-  month: 9
-  short: ICIP 2025
+  venue: Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)
+  year: 2027
+  short: VISAPP 2027
+  note: (short paper, to appear)
   links:
-    paper: https://doi.org/10.1109/ICIP55913.2025.11083973
-    arxiv: https://arxiv.org/abs/2602.06158
-
-- title: Knowledge calibration distillation
-  authors: [Chun Xie, Huimin Tong, Guoxi Xu, Yipeng Chen, Li Luking, Yiwei Chen]
-  type: conference
-  venue: Proceedings of the IEEE International Conference on Multimedia and Expo (ICME)
-  pages: 1–7
-  year: 2025
-  month: 6
-  short: ICME 2025
-  links:
-    paper: https://doi.org/10.1109/icme59968.2025.11210122
-
-- title: Immersive telecommunication method based on live-action video with perspective taking
-  authors: [Kai Shishido, Chun Xie, Masahiko Inoue, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of HCI International 2025 Posters, CCIS
-  volume: 2522
-  pages: 159–168
-  year: 2025
-  month: 6
-  short: HCII 2025
-  links:
-    paper: https://doi.org/10.1007/978-3-031-94150-4_17
-
-- title: 'SV-DRR: High-fidelity novel view X-ray synthesis using diffusion model'
-  authors: [Chun Xie, Yuichi Yoshii, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of Medical Image Computing and Computer Assisted Intervention (MICCAI)
-  pages: 572–582
-  year: 2025
-  month: 9
-  short: MICCAI 2025
-  highlight: true
-  selected: true
-  links:
-    paper: https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54
-    arxiv: https://arxiv.org/abs/2507.05148
-    code: https://github.com/xiechun298/SV-DRR
-
-- title: Development of group formation system for collaborative learning using genetic algorithm with multimodal affect estimation
-  authors: [Haruka Tada, Chun Xie, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of Learning and Collaboration Technologies (HCII)
-  pages: 392–408
-  year: 2025
-  month: 6
-  short: HCII 2025
-  links:
-    paper: https://doi.org/10.1007/978-3-031-93567-1_27
-
-- title: Multi-view images acquisition for digital content creation of cultural heritage
-  authors: [Keita Kano, Chun Xie, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 31st International Workshop on Frontiers of Computer Vision (IW-FCV)
-  year: 2025
-  month: 2
-  short: IW-FCV 2025
-
-- title: A pseudo optical-axis-matching projector-camera system by using intermediate viewpoint image generation
-  authors: [Wataru Fuji, Chun Xie, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 31st International Workshop on Frontiers of Computer Vision (IW-FCV)
-  year: 2025
-  month: 2
-  short: IW-FCV 2025
-
-- title: Camera work estimation from a monocular video based on optical flow
-  authors: [Jinta Sakai, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
-  volume: 13164
-  article: '1316427'
-  year: 2024
-  month: 1
-  doi: 10.1117/12.3018893
-  short: IWAIT 2024
-  links:
-    paper: https://doi.org/10.1117/12.3018893
-
-- title: Complementary depth integration using convolutional autoencoder
-  authors: [Mitsuhiro Murata, Chun Xie, Hidehiko Shishido, Takeshi Endo, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
-  volume: 13164
-  article: '1316421'
-  year: 2024
-  month: 1
-  doi: 10.1117/12.3018718
-  short: IWAIT 2024
-  links:
-    paper: https://doi.org/10.1117/12.3018718
-
-- title: Estimation of mitt movement trajectory in catcher framing from baseball video
-  authors: [Yamato Kanno, Chun Xie, Hidehiko Shishido, Yoshinari Kameda, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
-  volume: 13164
-  article: '1316420'
-  year: 2024
-  month: 1
-  doi: 10.1117/12.3018717
-  short: IWAIT 2024
-  links:
-    paper: https://doi.org/10.1117/12.3018717
-
-- title: 3D reconstruction for pipe-shaped object using an omnidirectional camera and a spherical mirror
-  authors: [Yuya Hiruta, Chun Xie, Yutaka Odawara, Keita Matsuo, Youhei Kawamura, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
-  volume: 13164
-  article: 131640Y
-  year: 2024
-  month: 1
-  doi: 10.1117/12.3018241
-  short: IWAIT 2024
-  links:
-    paper: https://doi.org/10.1117/12.3018241
-
-- title: Estimating wiped rate of cleaning process in semiconductor manufacturing using DNN and 3D body tracking
-  authors: [Takehiro Nagata, Li-Wei Cheng, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 8th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC)
-  year: 2024
-  month: 3
-  short: IEVC 2024
-
-- title: 2D-3D registration method for X-ray image using 3D reconstruction based on deep neural network
-  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 8th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC)
-  year: 2024
-  month: 3
-  short: IEVC 2024
-
-- title: Construction of multi-view capturing system for laparotomy
-  authors: [Ryotaro Takatsuki, Chun Xie, Koichiro Kumano, Daichi Kitaguchi, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the International Conference on Electronics, Information, and Communication (ICEIC)
-  pages: 1–4
-  year: 2024
-  month: 1
-  short: ICEIC 2024
-  links:
-    paper: https://doi.org/10.1109/ICEIC61013.2024.10457148
-
-- title: A human pose estimation method from pseudo-captured two-viewpoints video
-  authors: [Ayaka Shimazu, Chun Xie, Satoru Tanigawa, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the International Conference on Sport Sciences Research and Technology Support (icSPORTS)
-  pages: 148–154
-  year: 2024
-  month: 11
-  short: icSPORTS 2024
-  links:
-    paper: https://doi.org/10.5220/0012921400003828
-
-- title: A player position tracking method based on a wide-area pan-tilt-zoom video
-  authors: [Shunzo Yamagishi, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the International Conference on Sport Sciences Research and Technology Support (icSPORTS)
-  pages: 46–53
-  year: 2024
-  month: 11
-  short: icSPORTS 2024
-  links:
-    paper: https://doi.org/10.5220/0012920100003828
-
-- title: Table tennis stroke recognition based on player motions
-  authors: [Chun Xie, Mao Fujiwara, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the IEEE Global Conference on Consumer Electronics (GCCE)
-  pages: 324–328
-  year: 2024
-  month: 10
-  short: GCCE 2024
-  links:
-    paper: https://doi.org/10.1109/GCCE62371.2024.10760455
-
-- title: Pitch and stride estimation using skeletal data from track and field video analysis
-  authors: [Chun Xie, Yuta Niisato, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the IEEE Global Conference on Consumer Electronics (GCCE)
-  pages: 168–171
-  year: 2024
-  month: 10
-  short: GCCE 2024
-  links:
-    paper: https://doi.org/10.1109/GCCE62371.2024.10760983
-
-- title: A 3D model generation from a single snapshot in outdoor scene
-  authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the IEEE Global Conference on Consumer Electronics (GCCE)
-  pages: 1–5
-  year: 2024
-  month: 10
-  short: GCCE 2024
-  links:
-    paper: https://doi.org/10.1109/GCCE62371.2024.10760813
-
-- title: 'RayEmb: Arbitrary landmark detection in X-ray images using ray embedding subspace'
-  authors: [Pragyan Shrestha, Chun Xie, Yuichi Yoshii, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the Asian Conference on Computer Vision (ACCV)
-  pages: 241–257
-  year: 2024
-  month: 12
-  short: ACCV 2024
-  links:
-    paper: https://doi.org/10.1007/978-981-96-0901-7_15
-    arxiv: https://arxiv.org/abs/2410.08152
-
-- title: Camera motion generation method based on performer’s position for performance filming
-  authors: [Chun Xie, Isao Hemmi, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the IEEE 12th Global Conference on Consumer Electronics (GCCE)
-  pages: 957–960
-  year: 2023
-  month: 10
-  short: GCCE 2023
-  links:
-    paper: https://doi.org/10.1109/GCCE59613.2023.10315539
-
-- title: X-ray to CT rigid registration using scene coordinate regression
-  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of Medical Image Computing and Computer Assisted Intervention (MICCAI)
-  pages: 781–790
-  year: 2023
-  month: 10
-  short: MICCAI 2023
-  highlight: true
-  links:
-    paper: https://doi.org/10.1007/978-3-031-43999-5_74
-    arxiv: https://arxiv.org/abs/2311.15087
-  selected: true
-
-- title: Vehicle localization in a completed city-scale 3D scene using aerial images and an on-board stereo camera
-  authors: [Haihan Zhang, Chun Xie, Hisatoshi Toriya, Hidehiko Shishido, Itaru Kitahara]
-  type: journal
-  venue: Remote Sensing
-  volume: 15
-  number: 15
-  article: '3871'
-  year: 2023
-  month: 8
-  doi: 10.3390/rs15153871
-  short: Remote Sens. 2023
-  links:
-    paper: https://doi.org/10.3390/rs15153871
-
-- title: 3D reconstruction of wrist bones from C-arm fluoroscopy using planar markers
-  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
-  type: journal
-  venue: Diagnostics
-  volume: 13
-  number: 2
-  article: '330'
-  year: 2023
-  month: 1
-  doi: 10.3390/diagnostics13020330
-  short: Diagnostics 2023
-  links:
-    paper: https://doi.org/10.3390/diagnostics13020330
-
-- title: Comparison of 3D bone position estimation using QR code and metal bead markers
-  authors: [Akira Ikumi, Yuichi Yoshii, Yuta Iwahashi, Satoshi Sashida, Pragyan Shrestha, Chun Xie, Itaru Kitahara, Tomoo Ishii]
-  type: journal
-  venue: Diagnostics
-  volume: 13
-  number: 6
-  article: '1141'
-  year: 2023
-  month: 3
-  doi: 10.3390/diagnostics13061141
-  short: Diagnostics 2023
-  links:
-    paper: https://doi.org/10.3390/diagnostics13061141
-
-- title: A 3D estimation method using an omnidirectional camera and a spherical mirror
-  authors: [Yuya Hiruta, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
-  type: journal
-  venue: Applied Sciences
-  volume: 13
-  number: 14
-  article: '8348'
-  year: 2023
-  month: 7
-  doi: 10.3390/app13148348
-  short: Appl. Sci. 2023
-  links:
-    paper: https://doi.org/10.3390/app13148348
-
-- title: Geometric calibration of projector using a mobile camera for spatial augmented reality
-  authors: [Chun Xie, Hidehiko Shishido, Yoshinari Kameda, Itaru Kitahara]
-  type: journal
-  venue: Transactions of the Virtual Reality Society of Japan
-  volume: 25
-  number: 2
-  pages: 138–147
-  year: 2020
-  month: 6
-  doi: 10.18974/tvrsj.25.2_138
-  short: TVRSJ 2020
-  links:
-    paper: https://doi.org/10.18974/tvrsj.25.2_138
-
-- title: Large-scale floor projection system for education support by visual teaching
-  authors: [Chun Xie, Issey Takahashi, Mika Oki, Baptiste Bourreau, Itaru Kitahara, Kenji Suzuki]
-  type: journal
-  venue: IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences (Japanese Edition)
-  volume: J102-A
-  number: 2
-  pages: 68–79
-  year: 2019
-  month: 2
-  note: (in Japanese)
-  short: IEICE Trans. 2019
-
-- title: Efficient broadcasting in multi-hop wireless networks with a realistic physical layer
-  authors: [Gary K. W. Wong, Hai Liu, Xiaowen Chu, Yiu-Wing Leung, Chun Xie]
-  type: journal
-  venue: Ad Hoc Networks
-  volume: 11
-  number: 4
-  pages: 1305–1318
-  year: 2013
-  month: 6
-  short: Ad Hoc Netw. 2013
-  links:
-    paper: https://doi.org/10.1016/j.adhoc.2010.12.001
-
-- title: A method for completing missing 3D point cloud reconstructed from aerial multi-view images using self-attention mechanism
-  authors: [Takenobu Kiyama, Chun Xie, Hidehiko Shishido, Hisatoshi Toriya, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the IGARSS 2023 IEEE International Geoscience and Remote Sensing Symposium
-  pages: 927–930
-  year: 2023
-  month: 7
-  short: IGARSS 2023
-  links:
-    paper: https://doi.org/10.1109/IGARSS52108.2023.10282630
-
-- title: 'OmniVoxel: A fast and precise reconstruction method of omnidirectional neural radiance field'
-  authors: [Qiaoge Li, Itsuki Ueda, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 2022 IEEE 11th Global Conference on Consumer Electronics (GCCE)
-  pages: 367–371
-  year: 2022
-  month: 10
-  short: GCCE 2022
-  links:
-    paper: https://doi.org/10.1109/GCCE56475.2022.10014054
-    arxiv: https://arxiv.org/abs/2208.06335
-
-- title: A VR assisted image gathering method for digital archiving of cultural properties
-  authors: [Chun Xie, Xue Xia, Hidehiko Shishido, Toshiya Matsui, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 2022 IEEE 11th Global Conference on Consumer Electronics (GCCE)
-  pages: 152–155
-  year: 2022
-  month: 10
-  short: GCCE 2022
-  links:
-    paper: https://doi.org/10.1109/GCCE56475.2022.10014128
-
-- title: A sketch correction method for symmetric structures based on two-point perspective
-  authors: [Chun Xie, Siqi Dong, Hidehiko Shishido, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 2022 IEEE 11th Global Conference on Consumer Electronics (GCCE)
-  pages: 377–380
-  year: 2022
-  month: 10
-  short: GCCE 2022
-  links:
-    paper: https://doi.org/10.1109/GCCE56475.2022.10014276
-
-- title: 3D reconstruction of bone from multi-view X-ray images using planar markers
-  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 2022 IEEE 4th Global Conference on Life Sciences and Technologies (LifeTech)
-  pages: 189–193
-  year: 2022
-  month: 3
-  short: LifeTech 2022
-  links:
-    paper: https://doi.org/10.1109/LifeTech53646.2022.9754765
-
-- title: A surgical bullet-time video capturing system depending on surgical situation
-  authors: [Yinghao Wang, Chun Xie, Hidehiko Shishido, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 2021 IEEE 10th Global Conference on Consumer Electronics (GCCE)
-  pages: 571–574
-  year: 2021
-  month: 10
-  short: GCCE 2021
-  links:
-    paper: https://doi.org/10.1109/GCCE53005.2021.9622047
-
-- title: A calibration method of floor projection system for learning aids at school gym
-  authors: [Chun Xie, Hidehiko Shishido, Mika Oki, Yoshinari Kameda, Kenji Suzuki, Itaru Kitahara]
-  type: conference
-  venue: Proceedings of the 2018 IEEE International Conference on Image Processing, Applications and Systems (IPAS)
-  pages: 181–186
-  year: 2018
-  month: 12
-  short: IPAS 2018
-  links:
-    paper: https://doi.org/10.1109/IPAS.2018.8708860
-  bibkey: xie2018calibrationipas
-
-- title: Projector calibration for spatial augmented reality in large-scale space
-  authors: [Chun Xie]
-  type: thesis
-  venue: Ph.D. dissertation, Empowerment Informatics Program, University of Tsukuba, Tsukuba, Japan
-  year: 2020
-  month: 3
-  short: Ph.D. Thesis
-  hidden: true
+    arxiv: https://arxiv.org/abs/2612.39141
 
 - title: 'Field-PIC: Point cloud in-context learning via field transfer'
   authors: [Chun Xie, Itaru Kitahara]
@@ -584,6 +88,17 @@
   links:
     paper: https://doi.org/10.1145/3841455.3841524
 
+- title: Observer-Guided Camerawork Generation for Free-Viewpoint Concert Video
+  authors: [Chun Xie, Ryota Seya, Itaru Kitahara]
+  type: conference
+  venue: 2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)
+  pages: 194-198
+  year: 2026
+  month: 10
+  short: GCCE 2026
+  links:
+    paper: https://doi.org/10.1109/GCCE70022.2026.11819737
+
 - title: 'MetaSSP: Enhancing semi-supervised implicit 3D reconstruction through meta-adaptive EMA and SDF-aware pseudo-label evaluation'
   authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
   type: conference
@@ -630,6 +145,44 @@
   links:
     paper: https://doi.org/10.5220/0015343600004981
 
+- title: 'Dual-S3D: Hierarchical dual-path selective SSM-CNN for high-fidelity implicit reconstruction'
+  authors: [Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)
+  pages: 25104–25113
+  year: 2025
+  month: 10
+  short: ICCV 2025
+  highlight: true
+  selected: true
+
+- title: 'MGP-KAD: Multimodal geometric priors and Kolmogorov-Arnold decoder for single-view 3D reconstruction in complex scenes'
+  authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IEEE International Conference on Image Processing (ICIP)
+  pages: 1564–1569
+  year: 2025
+  month: 9
+  short: ICIP 2025
+  links:
+    paper: https://doi.org/10.1109/ICIP55913.2025.11083973
+    arxiv: https://arxiv.org/abs/2602.06158
+
+- title: 'SV-DRR: High-fidelity novel view X-ray synthesis using diffusion model'
+  authors: [Chun Xie, Yuichi Yoshii, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of Medical Image Computing and Computer Assisted Intervention (MICCAI)
+  pages: 572–582
+  year: 2025
+  month: 9
+  short: MICCAI 2025
+  highlight: true
+  selected: true
+  links:
+    paper: https://link.springer.com/chapter/10.1007/978-3-032-04965-0_54
+    arxiv: https://arxiv.org/abs/2507.05148
+    code: https://github.com/xiechun298/SV-DRR
+
 - title: A gaze guidance method in autonomous vehicles through gamification
   authors: [Mingsong Guo, Chun Xie, Itaru Kitahara]
   type: conference
@@ -639,6 +192,34 @@
   short: APMAR 2025
   links:
     paper: https://www.semanticscholar.org/paper/282d2030dd7fb2924ab5890202870e8162c69ba5
+
+- title: Accelerating surgical skill acquisition by using multi-view bullet-time video generation
+  authors: [Yinghao Wang, Chun Xie, Koichiro Kumano, Daichi Kitaguchi, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara]
+  type: journal
+  venue: Applied Sciences
+  volume: 15
+  number: 16
+  article: '8830'
+  year: 2025
+  month: 8
+  doi: 10.3390/app15168830
+  short: Appl. Sci. 2025
+  links:
+    paper: https://doi.org/10.3390/app15168830
+
+- title: 'DP-AMF: Depth-prior–guided adaptive multi-modal and global–local fusion for single-view 3D reconstruction'
+  authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
+  type: journal
+  venue: Journal of Imaging
+  volume: 11
+  number: 7
+  article: '246'
+  year: 2025
+  month: 7
+  doi: 10.3390/jimaging11070246
+  short: J. Imaging 2025
+  links:
+    paper: https://doi.org/10.3390/jimaging11070246
 
 - title: Improving watching comfort of live free viewpoint video by catch-up playback
   authors: [Taisei Kudo, Chun Xie, Itaru Kitahara]
@@ -651,6 +232,116 @@
   links:
     paper: https://doi.org/10.54941/ahfe1006331
 
+- title: 'BrushGaussian: Brushstroke-based stylization for 3D Gaussian splatting'
+  authors: [Zhi-Zheng Xiang, Chun Xie, Itaru Kitahara]
+  type: journal
+  venue: Applied Sciences
+  volume: 15
+  number: 12
+  article: '6881'
+  year: 2025
+  month: 6
+  doi: 10.3390/app15126881
+  short: Appl. Sci. 2025
+  links:
+    paper: https://doi.org/10.3390/app15126881
+
+- title: Knowledge calibration distillation
+  authors: [Chun Xie, Huimin Tong, Guoxi Xu, Yipeng Chen, Li Luking, Yiwei Chen]
+  type: conference
+  venue: Proceedings of the IEEE International Conference on Multimedia and Expo (ICME)
+  pages: 1–7
+  year: 2025
+  month: 6
+  short: ICME 2025
+  links:
+    paper: https://doi.org/10.1109/icme59968.2025.11210122
+
+- title: Immersive telecommunication method based on live-action video with perspective taking
+  authors: [Kai Shishido, Chun Xie, Masahiko Inoue, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of HCI International 2025 Posters, CCIS
+  volume: 2522
+  pages: 159–168
+  year: 2025
+  month: 6
+  short: HCII 2025
+  links:
+    paper: https://doi.org/10.1007/978-3-031-94150-4_17
+
+- title: Development of group formation system for collaborative learning using genetic algorithm with multimodal affect estimation
+  authors: [Haruka Tada, Chun Xie, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of Learning and Collaboration Technologies (HCII)
+  pages: 392–408
+  year: 2025
+  month: 6
+  short: HCII 2025
+  links:
+    paper: https://doi.org/10.1007/978-3-031-93567-1_27
+
+- title: Multi-view images acquisition for digital content creation of cultural heritage
+  authors: [Keita Kano, Chun Xie, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 31st International Workshop on Frontiers of Computer Vision (IW-FCV)
+  year: 2025
+  month: 2
+  short: IW-FCV 2025
+
+- title: A pseudo optical-axis-matching projector-camera system by using intermediate viewpoint image generation
+  authors: [Wataru Fuji, Chun Xie, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 31st International Workshop on Frontiers of Computer Vision (IW-FCV)
+  year: 2025
+  month: 2
+  short: IW-FCV 2025
+
+- title: 2D-3D registration method for X-ray image using 3D reconstruction based on deep neural network
+  authors: [Pragyan Shrestha, Chun Xie, Yuichi Yoshii, Itaru Kitahara]
+  type: journal
+  venue: IIEEJ Transactions on Image Electronics and Visual Computing
+  volume: 12
+  number: 2
+  pages: 60–67
+  year: 2024
+  month: 12
+  short: IIEEJ TIEVC 2024
+  bibkey: shrestha20242d3dtievc
+
+- title: 'RayEmb: Arbitrary landmark detection in X-ray images using ray embedding subspace'
+  authors: [Pragyan Shrestha, Chun Xie, Yuichi Yoshii, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the Asian Conference on Computer Vision (ACCV)
+  pages: 241–257
+  year: 2024
+  month: 12
+  short: ACCV 2024
+  links:
+    paper: https://doi.org/10.1007/978-981-96-0901-7_15
+    arxiv: https://arxiv.org/abs/2410.08152
+
+- title: A human pose estimation method from pseudo-captured two-viewpoints video
+  authors: [Ayaka Shimazu, Chun Xie, Satoru Tanigawa, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the International Conference on Sport Sciences Research and Technology Support (icSPORTS)
+  pages: 148–154
+  year: 2024
+  month: 11
+  short: icSPORTS 2024
+  links:
+    paper: https://doi.org/10.5220/0012921400003828
+
+- title: A player position tracking method based on a wide-area pan-tilt-zoom video
+  authors: [Shunzo Yamagishi, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the International Conference on Sport Sciences Research and Technology Support (icSPORTS)
+  pages: 46–53
+  year: 2024
+  month: 11
+  short: icSPORTS 2024
+  links:
+    paper: https://doi.org/10.5220/0012920100003828
+
 - title: 'M3D: Dual-stream selective state spaces and depth-driven framework for high-fidelity single-view 3D reconstruction'
   authors: [Luoxi Zhang, Pragyan Shrestha, Yu Zhou, Chun Xie, Itaru Kitahara]
   type: preprint
@@ -661,6 +352,131 @@
   links:
     arxiv: https://arxiv.org/abs/2411.12635
 
+- title: Table tennis stroke recognition based on player motions
+  authors: [Chun Xie, Mao Fujiwara, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IEEE Global Conference on Consumer Electronics (GCCE)
+  pages: 324–328
+  year: 2024
+  month: 10
+  short: GCCE 2024
+  links:
+    paper: https://doi.org/10.1109/GCCE62371.2024.10760455
+
+- title: Pitch and stride estimation using skeletal data from track and field video analysis
+  authors: [Chun Xie, Yuta Niisato, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IEEE Global Conference on Consumer Electronics (GCCE)
+  pages: 168–171
+  year: 2024
+  month: 10
+  short: GCCE 2024
+  links:
+    paper: https://doi.org/10.1109/GCCE62371.2024.10760983
+
+- title: A 3D model generation from a single snapshot in outdoor scene
+  authors: [Luoxi Zhang, Chun Xie, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IEEE Global Conference on Consumer Electronics (GCCE)
+  pages: 1–5
+  year: 2024
+  month: 10
+  short: GCCE 2024
+  links:
+    paper: https://doi.org/10.1109/GCCE62371.2024.10760813
+
+- title: 'Free-viewpoint video in open surgery: Development of Surgical Arena 360'
+  authors: [Daichi Kitaguchi, Koichiro Kumano, Ryotaro Takatsuki, Chun Xie, Shinji Hashimoto, Yoshimasa Akashi, Itaru Kitahara, Tatsuya Oda]
+  type: journal
+  venue: Journal of Surgical Education
+  volume: 81
+  number: 3
+  pages: 326–329
+  year: 2024
+  month: 3
+  short: J. Surg. Educ. 2024
+  links:
+    paper: https://doi.org/10.1016/j.jsurg.2023.12.003
+
+- title: Estimating wiped rate of cleaning process in semiconductor manufacturing using DNN and 3D body tracking
+  authors: [Takehiro Nagata, Li-Wei Cheng, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 8th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC)
+  year: 2024
+  month: 3
+  short: IEVC 2024
+
+- title: 2D-3D registration method for X-ray image using 3D reconstruction based on deep neural network
+  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 8th IIEEJ International Conference on Image Electronics and Visual Computing (IEVC)
+  year: 2024
+  month: 3
+  short: IEVC 2024
+
+- title: Camera work estimation from a monocular video based on optical flow
+  authors: [Jinta Sakai, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
+  volume: 13164
+  article: '1316427'
+  year: 2024
+  month: 1
+  doi: 10.1117/12.3018893
+  short: IWAIT 2024
+  links:
+    paper: https://doi.org/10.1117/12.3018893
+
+- title: Complementary depth integration using convolutional autoencoder
+  authors: [Mitsuhiro Murata, Chun Xie, Hidehiko Shishido, Takeshi Endo, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
+  volume: 13164
+  article: '1316421'
+  year: 2024
+  month: 1
+  doi: 10.1117/12.3018718
+  short: IWAIT 2024
+  links:
+    paper: https://doi.org/10.1117/12.3018718
+
+- title: Estimation of mitt movement trajectory in catcher framing from baseball video
+  authors: [Yamato Kanno, Chun Xie, Hidehiko Shishido, Yoshinari Kameda, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
+  volume: 13164
+  article: '1316420'
+  year: 2024
+  month: 1
+  doi: 10.1117/12.3018717
+  short: IWAIT 2024
+  links:
+    paper: https://doi.org/10.1117/12.3018717
+
+- title: 3D reconstruction for pipe-shaped object using an omnidirectional camera and a spherical mirror
+  authors: [Yuya Hiruta, Chun Xie, Yutaka Odawara, Keita Matsuo, Youhei Kawamura, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of SPIE, International Workshop on Advanced Imaging Technology (IWAIT)
+  volume: 13164
+  article: 131640Y
+  year: 2024
+  month: 1
+  doi: 10.1117/12.3018241
+  short: IWAIT 2024
+  links:
+    paper: https://doi.org/10.1117/12.3018241
+
+- title: Construction of multi-view capturing system for laparotomy
+  authors: [Ryotaro Takatsuki, Chun Xie, Koichiro Kumano, Daichi Kitaguchi, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the International Conference on Electronics, Information, and Communication (ICEIC)
+  pages: 1–4
+  year: 2024
+  month: 1
+  short: ICEIC 2024
+  links:
+    paper: https://doi.org/10.1109/ICEIC61013.2024.10457148
+
 - title: Video generation method unconsciously gaze-guiding for a passenger on autonomous vehicle with controlling color and resolution
   authors: [Yamato Miyajima, Chun Xie, Itaru Kitahara]
   type: conference
@@ -669,6 +485,143 @@
   short: AHFE 2024
   links:
     paper: https://doi.org/10.54941/ahfe1004609
+
+- title: Camera motion generation method based on performer’s position for performance filming
+  authors: [Chun Xie, Isao Hemmi, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IEEE 12th Global Conference on Consumer Electronics (GCCE)
+  pages: 957–960
+  year: 2023
+  month: 10
+  short: GCCE 2023
+  links:
+    paper: https://doi.org/10.1109/GCCE59613.2023.10315539
+
+- title: X-ray to CT rigid registration using scene coordinate regression
+  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of Medical Image Computing and Computer Assisted Intervention (MICCAI)
+  pages: 781–790
+  year: 2023
+  month: 10
+  short: MICCAI 2023
+  highlight: true
+  links:
+    paper: https://doi.org/10.1007/978-3-031-43999-5_74
+    arxiv: https://arxiv.org/abs/2311.15087
+  selected: true
+
+- title: Vehicle localization in a completed city-scale 3D scene using aerial images and an on-board stereo camera
+  authors: [Haihan Zhang, Chun Xie, Hisatoshi Toriya, Hidehiko Shishido, Itaru Kitahara]
+  type: journal
+  venue: Remote Sensing
+  volume: 15
+  number: 15
+  article: '3871'
+  year: 2023
+  month: 8
+  doi: 10.3390/rs15153871
+  short: Remote Sens. 2023
+  links:
+    paper: https://doi.org/10.3390/rs15153871
+
+- title: A 3D estimation method using an omnidirectional camera and a spherical mirror
+  authors: [Yuya Hiruta, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
+  type: journal
+  venue: Applied Sciences
+  volume: 13
+  number: 14
+  article: '8348'
+  year: 2023
+  month: 7
+  doi: 10.3390/app13148348
+  short: Appl. Sci. 2023
+  links:
+    paper: https://doi.org/10.3390/app13148348
+
+- title: A method for completing missing 3D point cloud reconstructed from aerial multi-view images using self-attention mechanism
+  authors: [Takenobu Kiyama, Chun Xie, Hidehiko Shishido, Hisatoshi Toriya, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the IGARSS 2023 IEEE International Geoscience and Remote Sensing Symposium
+  pages: 927–930
+  year: 2023
+  month: 7
+  short: IGARSS 2023
+  links:
+    paper: https://doi.org/10.1109/IGARSS52108.2023.10282630
+
+- title: Comparison of 3D bone position estimation using QR code and metal bead markers
+  authors: [Akira Ikumi, Yuichi Yoshii, Yuta Iwahashi, Satoshi Sashida, Pragyan Shrestha, Chun Xie, Itaru Kitahara, Tomoo Ishii]
+  type: journal
+  venue: Diagnostics
+  volume: 13
+  number: 6
+  article: '1141'
+  year: 2023
+  month: 3
+  doi: 10.3390/diagnostics13061141
+  short: Diagnostics 2023
+  links:
+    paper: https://doi.org/10.3390/diagnostics13061141
+
+- title: 3D reconstruction of wrist bones from C-arm fluoroscopy using planar markers
+  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
+  type: journal
+  venue: Diagnostics
+  volume: 13
+  number: 2
+  article: '330'
+  year: 2023
+  month: 1
+  doi: 10.3390/diagnostics13020330
+  short: Diagnostics 2023
+  links:
+    paper: https://doi.org/10.3390/diagnostics13020330
+
+- title: 'OmniVoxel: A fast and precise reconstruction method of omnidirectional neural radiance field'
+  authors: [Qiaoge Li, Itsuki Ueda, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 2022 IEEE 11th Global Conference on Consumer Electronics (GCCE)
+  pages: 367–371
+  year: 2022
+  month: 10
+  short: GCCE 2022
+  links:
+    paper: https://doi.org/10.1109/GCCE56475.2022.10014054
+    arxiv: https://arxiv.org/abs/2208.06335
+
+- title: A VR assisted image gathering method for digital archiving of cultural properties
+  authors: [Chun Xie, Xue Xia, Hidehiko Shishido, Toshiya Matsui, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 2022 IEEE 11th Global Conference on Consumer Electronics (GCCE)
+  pages: 152–155
+  year: 2022
+  month: 10
+  short: GCCE 2022
+  links:
+    paper: https://doi.org/10.1109/GCCE56475.2022.10014128
+
+- title: A sketch correction method for symmetric structures based on two-point perspective
+  authors: [Chun Xie, Siqi Dong, Hidehiko Shishido, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 2022 IEEE 11th Global Conference on Consumer Electronics (GCCE)
+  pages: 377–380
+  year: 2022
+  month: 10
+  short: GCCE 2022
+  links:
+    paper: https://doi.org/10.1109/GCCE56475.2022.10014276
+
+- title: 3D reconstruction of bone from multi-view X-ray images using planar markers
+  authors: [Pragyan Shrestha, Chun Xie, Hidehiko Shishido, Yuichi Yoshii, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 2022 IEEE 4th Global Conference on Life Sciences and Technologies (LifeTech)
+  pages: 189–193
+  year: 2022
+  month: 3
+  short: LifeTech 2022
+  links:
+    paper: https://doi.org/10.1109/LifeTech53646.2022.9754765
 
 - title: Omnidirectional neural radiance field for immersive experience
   authors: [Qiaoge Li, Itsuki Ueda, Chun Xie, Hidehiko Shishido, Itaru Kitahara]
@@ -680,6 +633,40 @@
   short: VRW 2022
   links:
     paper: https://doi.org/10.1109/VRW55335.2022.00221
+
+- title: A surgical bullet-time video capturing system depending on surgical situation
+  authors: [Yinghao Wang, Chun Xie, Hidehiko Shishido, Shinji Hashimoto, Tatsuya Oda, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 2021 IEEE 10th Global Conference on Consumer Electronics (GCCE)
+  pages: 571–574
+  year: 2021
+  month: 10
+  short: GCCE 2021
+  links:
+    paper: https://doi.org/10.1109/GCCE53005.2021.9622047
+
+- title: Geometric calibration of projector using a mobile camera for spatial augmented reality
+  authors: [Chun Xie, Hidehiko Shishido, Yoshinari Kameda, Itaru Kitahara]
+  type: journal
+  venue: Transactions of the Virtual Reality Society of Japan
+  volume: 25
+  number: 2
+  pages: 138–147
+  year: 2020
+  month: 6
+  doi: 10.18974/tvrsj.25.2_138
+  short: TVRSJ 2020
+  links:
+    paper: https://doi.org/10.18974/tvrsj.25.2_138
+
+- title: Projector calibration for spatial augmented reality in large-scale space
+  authors: [Chun Xie]
+  type: thesis
+  venue: Ph.D. dissertation, Empowerment Informatics Program, University of Tsukuba, Tsukuba, Japan
+  year: 2020
+  month: 3
+  short: Ph.D. Thesis
+  hidden: true
 
 - title: A projector calibration method using a mobile camera for projection mapping system
   authors: [Chun Xie, Hidehiko Shishido, Yoshinari Kameda, Itaru Kitahara]
@@ -703,6 +690,30 @@
   links:
     paper: https://doi.org/10.1109/VR.2019.8798231
 
+- title: Large-scale floor projection system for education support by visual teaching
+  authors: [Chun Xie, Issey Takahashi, Mika Oki, Baptiste Bourreau, Itaru Kitahara, Kenji Suzuki]
+  type: journal
+  venue: IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences (Japanese Edition)
+  volume: J102-A
+  number: 2
+  pages: 68–79
+  year: 2019
+  month: 2
+  note: (in Japanese)
+  short: IEICE Trans. 2019
+
+- title: A calibration method of floor projection system for learning aids at school gym
+  authors: [Chun Xie, Hidehiko Shishido, Mika Oki, Yoshinari Kameda, Kenji Suzuki, Itaru Kitahara]
+  type: conference
+  venue: Proceedings of the 2018 IEEE International Conference on Image Processing, Applications and Systems (IPAS)
+  pages: 181–186
+  year: 2018
+  month: 12
+  short: IPAS 2018
+  links:
+    paper: https://doi.org/10.1109/IPAS.2018.8708860
+  bibkey: xie2018calibrationipas
+
 - title: A calibration method for large-scale projection based floor display system
   authors: [Chun Xie, Hidehiko Shishido, Yoshinari Kameda, Kenji Suzuki, Itaru Kitahara]
   type: conference
@@ -725,23 +736,15 @@
   links:
     paper: https://doi.org/10.1145/2983310.2989183
 
-- title: Observer-Guided Camerawork Generation for Free-Viewpoint Concert Video
-  authors: [Chun Xie, Ryota Seya, Itaru Kitahara]
-  type: conference
-  venue: 2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)
-  pages: 194-198
-  year: 2026
-  month: 10
-  short: GCCE 2026
+- title: Efficient broadcasting in multi-hop wireless networks with a realistic physical layer
+  authors: [Gary K. W. Wong, Hai Liu, Xiaowen Chu, Yiu-Wing Leung, Chun Xie]
+  type: journal
+  venue: Ad Hoc Networks
+  volume: 11
+  number: 4
+  pages: 1305–1318
+  year: 2013
+  month: 6
+  short: Ad Hoc Netw. 2013
   links:
-    paper: https://doi.org/10.1109/GCCE70022.2026.11819737
-
-- title: 'TECU-Net: Target-Time Event Conditioning and Color Unmixing for Intra-Exposure Image Reconstruction'
-  authors: [Xingzhen Song, Chun Xie, Qingyu Wang, Kaihang Zhang, Masato Tsukada]
-  type: conference
-  venue: Proceedings of the International Conference on Computer Vision Theory and Applications (VISAPP)
-  year: 2027
-  short: VISAPP 2027
-  note: (short paper, to appear)
-  links:
-    arxiv: https://arxiv.org/abs/2612.39141
+    paper: https://doi.org/10.1016/j.adhoc.2010.12.001

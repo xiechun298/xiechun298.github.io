@@ -3,7 +3,8 @@
 
 _data/publications.yml is the hand-maintained database. This script appends papers it has
 never seen before, and turns arXiv entries into the conference/journal version once they are
-accepted or published. It never touches any other entry.
+accepted or published. It never changes the content of any other entry. The file is kept
+sorted by date, newest first.
 
   * scripts/seen_ids.json remembers every paper ever fetched (Semantic Scholar paperId,
     researchmap id, DOI, arXiv id, title). A paper whose ids are already there is
@@ -403,6 +404,26 @@ def replace_in_db(aid, new):
     return True
 
 
+def sort_db():
+    """Sort the database file by year and month, newest first (no month: last in its year, as on the site).
+
+    Whole text blocks are moved, so formatting and the comments directly above an entry are kept.
+    """
+    text = open(DB, encoding="utf-8").read()
+    starts = [m.start() for m in re.finditer(r"^(?:#.*\n)*- ", text, re.M)]
+    if not starts:
+        return
+    blocks = [text[a:b].strip("\n") for a, b in zip(starts, starts[1:] + [len(text)])]
+    entries = yaml.safe_load(text)
+    order = sorted(range(len(entries)), key=lambda i: (-int(entries[i]["year"]), -int(entries[i].get("month") or 0)))
+    new = text[:starts[0]] + "\n\n".join(blocks[i] for i in order) + "\n" if len(blocks) == len(entries) else ""
+    if yaml.safe_load(new) != [entries[i] for i in order]:
+        print("::warning::Could not sort _data/publications.yml; order left unchanged")
+    elif new != text:
+        with open(DB, "w", encoding="utf-8") as f:
+            f.write(new)
+
+
 def update_preprints(db, s2, cfg, known, seen):
     """Turn arXiv entries into their accepted / published version. Returns Markdown notices.
 
@@ -552,6 +573,7 @@ def main():
             for e in added:
                 f.write(f"\n# auto-added {stamp} from Semantic Scholar / researchmap — please check\n")
                 f.write(entry_yaml(e))
+    sort_db()
     with open(SEEN, "w", encoding="utf-8") as f:
         json.dump(sorted(seen), f, ensure_ascii=False, indent=0)
 

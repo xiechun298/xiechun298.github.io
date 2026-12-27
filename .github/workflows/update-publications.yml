@@ -54,7 +54,7 @@ jobs:
           if [ -s "${{ runner.temp }}/added.txt" ]; then
             git commit -m "Add new publications" -m "$(cat '${{ runner.temp }}/added.txt')"
           elif ! git diff --cached --quiet -- _data/publications.yml; then
-            git commit -m "Update arXiv entries that were accepted or published"
+            git commit -m "Update publication database"
           else
             git commit -m "Update list of seen publication ids"
           fi
