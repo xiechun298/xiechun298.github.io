@@ -60,6 +60,8 @@
   url       = { {{- url }}},
 {%- endif %}
 {%- if p.note %}
-  note      = { {{- p.note | remove: "(" | remove: ")" | capitalize }}},
+  {%- assign note = p.note | remove: "(" | remove: ")" %}
+  {%- assign note_rest = note | slice: 1, 500 %}
+  note      = { {{- note | slice: 0 | upcase }}{{ note_rest }}},
 {%- endif %}
 }

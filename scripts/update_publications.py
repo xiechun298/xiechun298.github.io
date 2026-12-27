@@ -9,6 +9,8 @@ re-orders existing entries: it only appends papers it has never seen before.
     skipped, so papers you delete from the database are not added back.
   * A fetched paper that matches an entry already in the database (by DOI, arXiv id
     or title) is also skipped.
+  * Preprints in the database that were accepted or published are only reported
+    (NOTICES_FILE, turned into a GitHub issue by the workflow); you edit the entry.
 
 Usage:  python3 scripts/update_publications.py          # append new papers
         python3 scripts/update_publications.py --init   # mark everything fetched now as seen
@@ -55,12 +57,12 @@ def norm(t):
     return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", t or "").lower())
 
 
-def get_json(url, headers=None):
+def get_json(url, headers=None, parse=json.load):
     req = urllib.request.Request(url, headers={"User-Agent": "homepage-publication-sync", **(headers or {})})
     for attempt in range(6):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+                return parse(r)
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < 5:
                 time.sleep(5 * 2 ** attempt)  # rate limited / temporary error
@@ -206,6 +208,18 @@ def merge(s2, rm):
     return out
 
 
+def arxiv_meta(ids):
+    """{arXiv id: {authors, comment, journal_ref, doi}}"""
+    A, X = "{http://www.w3.org/2005/Atom}", "{http://arxiv.org/schemas/atom}"
+    out = {}
+    root = get_json(f"https://export.arxiv.org/api/query?max_results={len(ids)}&id_list={','.join(ids)}", parse=ET.parse)
+    for e in root.iter(A + "entry"):
+        aid = re.sub(r"v\d+$", "", (e.findtext(A + "id") or "").rsplit("/abs/", 1)[-1])
+        out[aid] = {k: " ".join((e.findtext(X + k) or "").split()) for k in ("comment", "journal_ref", "doi")}
+        out[aid]["authors"] = [n.text.strip() for n in e.iter(A + "name")]
+    return out
+
+
 # ---------------------------------------------------------------- author names
 def official_authors(c):
     """Author names as registered by the publisher (Crossref) or on arXiv; None if unavailable.
@@ -219,8 +233,7 @@ def official_authors(c):
             if people and all(a.get("given") and a.get("family") for a in people):
                 return [rm_name(f"{a['given']} {a['family']}") for a in people]
         if c.get("arxiv"):
-            with urllib.request.urlopen(f"https://export.arxiv.org/api/query?id_list={c['arxiv']}", timeout=60) as r:
-                return [n.text.strip() for n in ET.parse(r).iter("{http://www.w3.org/2005/Atom}name")] or None
+            return arxiv_meta([c["arxiv"]]).get(c["arxiv"], {}).get("authors") or None
     except (urllib.error.URLError, ET.ParseError, TimeoutError) as e:
         print(f"::warning::No official author names for {c['title']!r} ({e})")
     return None
@@ -284,6 +297,111 @@ def to_entry(c, cfg):
     if links:
         e["links"] = links
     return e
+
+
+# ---------------------------------------------------------------- preprints that got published
+CROSSREF = "https://api.crossref.org/works"
+CROSSREF_TYPES = {"proceedings-article": "conference", "book-chapter": "conference", "journal-article": "journal"}
+ACCEPTED_RE = re.compile(r"\b(accepted|to appear|will (be )?appear(ed)?|published|camera[- ]ready)\b[^.;|]*", re.I)
+
+
+def from_crossref(m):
+    """Crossref record -> candidate, or None if it is not a journal/conference paper."""
+    typ = CROSSREF_TYPES.get(m.get("type"))
+    if not typ or not m.get("title"):
+        return None
+    date = ((m.get("published") or {}).get("date-parts") or [[None]])[0]
+    venue = (m.get("container-title") or [""])[-1]
+    springer = re.search(r"– ([A-Z][A-Za-z]*[A-Z]) \d{4}", venue)  # "Computer Vision – ACCV 2024"
+    return {
+        "title": m["title"][0], "type": typ, "venue": venue,
+        "authors": [rm_name(f"{a.get('given', '')} {a.get('family', '')}") for a in m.get("author") or []],
+        "year": date[0], "month": date[1] if len(date) > 1 else None, "pages": m.get("page"),
+        "volume": m.get("volume") if typ == "journal" else None,
+        "number": m.get("issue") if typ == "journal" else None,
+        "acronym": springer.group(1) if springer else paren_acronym(venue) or paren_acronym((m.get("event") or {}).get("name")), "doi": m["DOI"],
+    }
+
+
+def find_published(e, arxiv, s2):
+    """The published version of preprint entry `e`, or None."""
+    doi = arxiv.get("doi") or (s2 or {}).get("doi")
+    if doi:
+        try:
+            return from_crossref(get_json(f"{CROSSREF}/{urllib.parse.quote(doi)}")["message"])
+        except urllib.error.HTTPError as err:
+            if err.code != 404:  # 404: DOI registered elsewhere (e.g. JaLC)
+                raise
+    else:
+        q = urllib.parse.urlencode({"query.bibliographic": e["title"], "rows": 5})
+        families = {a.split()[-1].lower() for a in e["authors"]}
+        for m in get_json(f"{CROSSREF}?{q}")["message"]["items"]:
+            c = from_crossref(m)
+            if (c and c["year"] and abs(c["year"] - e["year"]) <= 2
+                    and difflib.SequenceMatcher(None, norm(c["title"]), norm(e["title"])).ratio() >= 0.95
+                    and len(families & {a.split()[-1].lower() for a in c["authors"] if a}) * 2 >= len(families)):
+                return c
+    return s2 if s2 and s2["type"] in ("conference", "journal") else None
+
+
+def published_entry(e, c, cfg, known):
+    """Entry `e` rewritten as its published version `c`, keeping the hand-made fields."""
+    new = to_entry(c, cfg)
+    if norm(new["title"]) == norm(e["title"]):
+        new["title"] = e["title"]
+    new["authors"] = [canonical_name(a, known) for a in c["authors"]] or e["authors"]
+    new["links"] = {**(new.get("links") or {}), **(e.get("links") or {})}
+    replaced = {"title", "authors", "type", "venue", "volume", "number", "article", "pages", "year", "month",
+                "short", "highlight", "doi", "note", "links", "bibtex"}
+    links = new.pop("links")
+    return {**new, **{k: v for k, v in e.items() if k not in replaced}, "links": links}
+
+
+def preprint_notices(db, s2, cfg, known, seen):
+    """Markdown notices for database preprints that were accepted or published. Never edits the database.
+
+    Each finding is reported once: its id is added to `seen`.
+    """
+    preprints = {}
+    for e in db:
+        m = re.search(r"arxiv\.org/abs/([\d.]+\d)", str((e.get("links") or {}).get("arxiv")))
+        if e.get("type") == "preprint" and m:
+            preprints[m.group(1)] = e
+    if not preprints:
+        return []
+    try:
+        meta = arxiv_meta(list(preprints))
+    except (urllib.error.URLError, ET.ParseError, TimeoutError) as err:
+        print(f"::warning::arXiv unavailable ({err}); checking preprints without it")
+        meta = {}
+    notices = []
+    for aid, e in preprints.items():
+        ax = meta.get(aid) or {}
+        match = next((c for c in s2 if c["keys"] & {aid, norm(e["title"])}), None)
+        try:
+            pub = find_published(e, ax, match)
+        except (urllib.error.URLError, TimeoutError) as err:
+            print(f"::warning::Could not check {e['title']!r} on Crossref ({err})")
+            continue
+        text = ax.get("journal_ref") or ax.get("comment") or ""
+        hit = ACCEPTED_RE.search(text)
+        if pub:
+            key = f"published:{aid}:{(pub.get('doi') or norm(pub['venue'])).lower()}"
+            where = f"https://doi.org/{pub['doi']}" if pub.get("doi") else pub["venue"]
+            head, new = f"**Published:** {where}", published_entry(e, pub, cfg, known)
+        elif ax.get("journal_ref") or hit:
+            key = f"accepted:{aid}:{norm(text)}"
+            note = hit.group(0).strip() if hit else text
+            head = f"**Accepted**, according to arXiv: `{text.replace('`', '')}`"
+            new = {**e, "note": f"({note[0].lower() + note[1:]})"}
+        else:
+            continue
+        if key in seen:
+            continue
+        seen.add(key)
+        print(f"Preprint update: {e['title']} -> {key}")
+        notices.append(f"### {e['title']}\n\n{head}\n\nSuggested entry:\n\n```yaml\n{entry_yaml(new)}```\n")
+    return notices
 
 
 BIB_STOP = {"a", "an", "the", "on", "of", "for", "in", "to", "by", "with", "toward", "towards"}
@@ -370,6 +488,8 @@ def main():
         bib_keys.add(key)
         added.append(e)
 
+    notices = [] if init else preprint_notices(db, candidates, cfg, known, seen)
+
     if added:
         stamp = datetime.date.today().isoformat()
         with open(DB, "a", encoding="utf-8") as f:
@@ -387,6 +507,9 @@ def main():
     if os.environ.get("ADDED_FILE"):
         with open(os.environ["ADDED_FILE"], "w", encoding="utf-8") as f:
             f.write("\n".join(f"- {e['year']} {e['title']}" for e in added))
+    if os.environ.get("NOTICES_FILE"):
+        with open(os.environ["NOTICES_FILE"], "w", encoding="utf-8") as f:
+            f.write("\n".join(notices))
     return 0
 
 

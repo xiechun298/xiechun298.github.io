@@ -40,6 +40,7 @@ jobs:
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional, only raises the rate limit
           ADDED_FILE: ${{ runner.temp }}/added.txt
+          NOTICES_FILE: ${{ runner.temp }}/notices.md
         run: python scripts/update_publications.py
 
       - name: Commit and rebuild site if changed
@@ -99,3 +100,26 @@ jobs:
             echo "Close this issue when done."
           } > "$BODY_FILE"
           gh issue create --title "$title" --body-file "$BODY_FILE" --assignee "$OWNER"
+
+      - name: Notify owner about preprints that were accepted or published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          NOTICES_FILE: ${{ runner.temp }}/notices.md
+          BODY_FILE: ${{ runner.temp }}/preprints.md
+        run: |
+          if [ ! -s "$NOTICES_FILE" ]; then
+            echo "Nothing to notify."
+            exit 0
+          fi
+          {
+            echo "The database was not changed. If the information is right, replace the old entry with the suggested one."
+            echo
+            cat "$NOTICES_FILE"
+            echo
+            echo "- [Edit the database](https://github.com/$GH_REPO/edit/main/_data/publications.yml)"
+            echo
+            echo "Each finding is reported only once. Close this issue when done."
+          } > "$BODY_FILE"
+          gh issue create --title "Preprints accepted or published: $(grep -c '^### ' "$NOTICES_FILE")" --body-file "$BODY_FILE" --assignee "$OWNER"

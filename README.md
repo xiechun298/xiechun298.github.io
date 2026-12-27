@@ -40,6 +40,10 @@ entries still marked `please check`, use *Run workflow* with the *notify* box ti
 Author names of new papers are taken from the publisher (Crossref) or arXiv, then matched to the spelling
 already used in the database (`I. Kitahara` → `Itaru Kitahara`), so the database itself defines the standard.
 
+The Action also checks the arXiv preprints in the database (`type: preprint`) against arXiv, Semantic Scholar
+and Crossref. When one was accepted or published it opens an issue with a ready-to-paste entry. It never
+edits the entry itself, and reports each finding once.
+
 Since 2026-12-21 the researchmap API only accepts registered IP addresses, so the Action currently gets
 new papers from Semantic Scholar only (it logs a warning and carries on). researchmap is used again
 automatically whenever the API is reachable.
