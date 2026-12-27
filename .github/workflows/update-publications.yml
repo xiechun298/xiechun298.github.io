@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 0 * * 1"   # every Monday 09:00 JST
   workflow_dispatch:       # "Run workflow" button in the Actions tab
+    inputs:
+      notify:
+        description: Notify me again about entries still marked "please check"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -12,6 +17,7 @@ on:
 permissions:
   contents: write
   pages: write
+  issues: write
 
 concurrency:
   group: update-publications
@@ -54,3 +60,41 @@ jobs:
           git push
           # Pushes made with GITHUB_TOKEN may not trigger a Pages build, so request one.
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+
+      # Opening an issue assigned to the repository owner makes GitHub notify them.
+      - name: Notify owner about new publications
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RESEND: ${{ inputs.notify || false }}
+          ADDED_FILE: ${{ runner.temp }}/added.txt
+          BODY_FILE: ${{ runner.temp }}/issue.md
+        run: |
+          pending=$(awk '/^# auto-added/{p=1} /^$/{if(p)print ""; p=0} p' _data/publications.yml)
+          if [ -s "$ADDED_FILE" ]; then
+            title="New publications added: $(grep -c '' "$ADDED_FILE")"
+          elif [ "$RESEND" = "true" ] && [ -n "$pending" ]; then
+            title="Publications to check: $(grep -c '^# auto-added' <<< "$pending")"
+          else
+            echo "Nothing to notify."
+            exit 0
+          fi
+          {
+            if [ -s "$ADDED_FILE" ]; then
+              echo "Added to the site automatically:"; echo
+              cat "$ADDED_FILE"; echo; echo
+            fi
+            echo "Entries still marked \"please check\":"; echo
+            echo '```yaml'
+            echo "$pending"
+            echo '```'
+            echo
+            echo "Check names, venue and pages, then remove the \"# auto-added\" line. If a paper is not yours, delete its entry; it will not come back."
+            echo
+            echo "- [Edit the database](https://github.com/$GH_REPO/edit/main/_data/publications.yml)"
+            echo "- [Publications page](https://$OWNER.github.io/publications/)"
+            echo
+            echo "Close this issue when done."
+          } > "$BODY_FILE"
+          gh issue create --title "$title" --body-file "$BODY_FILE" --assignee "$OWNER"

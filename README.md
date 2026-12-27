@@ -33,6 +33,10 @@ existing entries. Every paper ever fetched is remembered in `scripts/seen_ids.js
 delete from the database is not added back. After an auto-add, check the new entry
 (names, venue, pages) and remove the comment line.
 
+When papers are added, the Action also opens a GitHub issue assigned to the repository owner, so GitHub
+sends a notification (email and/or app, per your GitHub notification settings). To be notified again about
+entries still marked `please check`, use *Run workflow* with the *notify* box ticked.
+
 To run it locally: `pip install pyyaml && python3 scripts/update_publications.py`.
 
 ### Adding a profile photo
