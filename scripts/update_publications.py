@@ -298,7 +298,12 @@ def main():
             candidates_s2.append(c)
     if pub.get("researchmap_permalink"):
         for section in pub.get("researchmap_sections") or ["published_papers"]:
-            raw = fetch_rm(pub["researchmap_permalink"], section)
+            try:
+                raw = fetch_rm(pub["researchmap_permalink"], section)
+            except urllib.error.URLError as e:
+                # Since 2026-12-21 the researchmap API only accepts registered IP addresses.
+                print(f"::warning::researchmap {section} unavailable ({e}); using Semantic Scholar only")
+                continue
             print(f"researchmap {section}: {len(raw)} items")
             candidates_rm += [from_rm(it) for it in raw]
     candidates = [c for c in merge(candidates_s2, candidates_rm) if c["title"]]

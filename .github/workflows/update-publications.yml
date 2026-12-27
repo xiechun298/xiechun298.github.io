@@ -6,7 +6,7 @@ on:
   workflow_dispatch:       # "Run workflow" button in the Actions tab
     inputs:
       notify:
-        description: Notify me again about entries still marked "please check"
+        description: Only notify me again about entries still marked "please check"
         type: boolean
         default: false
   push:
@@ -36,6 +36,7 @@ jobs:
       - run: pip install pyyaml
 
       - name: Fetch from Semantic Scholar and researchmap
+        if: ${{ !inputs.notify }}
         env:
           S2_API_KEY: ${{ secrets.S2_API_KEY }}   # optional, only raises the rate limit
           ADDED_FILE: ${{ runner.temp }}/added.txt

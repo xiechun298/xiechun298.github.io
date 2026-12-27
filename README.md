@@ -37,6 +37,10 @@ When papers are added, the Action also opens a GitHub issue assigned to the repo
 sends a notification (email and/or app, per your GitHub notification settings). To be notified again about
 entries still marked `please check`, use *Run workflow* with the *notify* box ticked.
 
+Since 2026-12-21 the researchmap API only accepts registered IP addresses, so the Action currently gets
+new papers from Semantic Scholar only (it logs a warning and carries on). researchmap is used again
+automatically whenever the API is reachable.
+
 To run it locally: `pip install pyyaml && python3 scripts/update_publications.py`.
 
 ### Adding a profile photo
