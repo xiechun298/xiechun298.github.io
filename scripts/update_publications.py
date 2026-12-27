@@ -23,7 +23,9 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 import yaml
 
@@ -204,6 +206,40 @@ def merge(s2, rm):
     return out
 
 
+# ---------------------------------------------------------------- author names
+def official_authors(c):
+    """Author names as registered by the publisher (Crossref) or on arXiv; None if unavailable.
+
+    Semantic Scholar abbreviates or alters names, so its spelling is only a fallback.
+    """
+    try:
+        if c.get("doi"):
+            d = get_json("https://api.crossref.org/works/" + urllib.parse.quote(c["doi"]))
+            people = d["message"].get("author") or []
+            if people and all(a.get("given") and a.get("family") for a in people):
+                return [rm_name(f"{a['given']} {a['family']}") for a in people]
+        if c.get("arxiv"):
+            with urllib.request.urlopen(f"https://export.arxiv.org/api/query?id_list={c['arxiv']}", timeout=60) as r:
+                return [n.text.strip() for n in ET.parse(r).iter("{http://www.w3.org/2005/Atom}name")] or None
+    except (urllib.error.URLError, ET.ParseError, TimeoutError) as e:
+        print(f"::warning::No official author names for {c['title']!r} ({e})")
+    return None
+
+
+def canonical_name(name, known):
+    """Use the spelling already in the database: same letters, or initials of exactly one known person."""
+    same = [k for k in known if norm(k) == norm(name)]
+    if same:
+        return same[0]
+    *given, fam = name.split()
+    if given and all(re.fullmatch(r"([A-Z]\.?-?)+", g) for g in given):
+        hits = [k for k in known if k.split()[-1].lower() == fam.lower() and k[0] == given[0][0]
+                and not re.match(r"[A-Z]\.", k)]
+        if len(hits) == 1:
+            return hits[0]
+    return name
+
+
 # ---------------------------------------------------------------- database
 def db_keys(e):
     links = e.get("links") or {}
@@ -313,6 +349,7 @@ def main():
     db_entries = [{"title": e.get("title", ""), "year": e.get("year"), "keys": db_keys(e)} for e in db]
 
     bib_keys = {bib_key(e) for e in db}
+    known = dict.fromkeys(a for e in db for a in e.get("authors") or [])  # ordered set of author names
     added = []
     for c in candidates:
         if c["keys"] & seen:
@@ -321,6 +358,8 @@ def main():
         seen |= c["keys"]
         if init or not c["year"] or any(same_paper(c, d) for d in db_entries):
             continue
+        c["authors"] = [canonical_name(a, known) for a in official_authors(c) or c["authors"]]
+        known.update(dict.fromkeys(c["authors"]))
         e = to_entry(c, cfg)
         key, suffix = bib_key(e), "b"
         while key in bib_keys:  # keep BibTeX keys unique

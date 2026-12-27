@@ -37,6 +37,9 @@ When papers are added, the Action also opens a GitHub issue assigned to the repo
 sends a notification (email and/or app, per your GitHub notification settings). To be notified again about
 entries still marked `please check`, use *Run workflow* with the *notify* box ticked.
 
+Author names of new papers are taken from the publisher (Crossref) or arXiv, then matched to the spelling
+already used in the database (`I. Kitahara` → `Itaru Kitahara`), so the database itself defines the standard.
+
 Since 2026-12-21 the researchmap API only accepts registered IP addresses, so the Action currently gets
 new papers from Semantic Scholar only (it logs a warning and carries on). researchmap is used again
 automatically whenever the API is reachable.

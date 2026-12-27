@@ -575,7 +575,7 @@
     paper: https://doi.org/10.1145/3841455.3841535
 
 - title: Estimation of vertically projected pelvis position from a monocular sports image through geometrical-aware feature
-  authors: [Shunzo Yamagishi, Shuto Ikegami, Chun Xie, T. Oyama, Itaru Kitahara]
+  authors: [Shunzo Yamagishi, Shuto Ikegami, Chun Xie, Tadahiro Oyama, Itaru Kitahara]
   type: conference
   venue: Proceedings of the 9th International ACM Workshop on Multimedia Content Analysis in Sports (MMSports)
   year: 2026
@@ -727,7 +727,7 @@
 
 # auto-added 2026-12-21 from Semantic Scholar / researchmap — please check
 - title: Observer-Guided Camerawork Generation for Free-Viewpoint Concert Video
-  authors: [Chun Xie, Ryotaro Seya, I. Kitahara]
+  authors: [Chun Xie, Ryota Seya, Itaru Kitahara]
   type: conference
   venue: 2026 IEEE 15th Global Conference on Consumer Electronics (GCCE)
   pages: 194-198
@@ -739,7 +739,7 @@
 
 # auto-added 2026-12-27 from Semantic Scholar / researchmap — please check
 - title: 'TECU-Net: Target-Time Event Conditioning and Color Unmixing for Intra-Exposure Image Reconstruction'
-  authors: [Xing-Zhen Song, Chun Xie, Qing-Yu Wang, Kai-Hang Zhang, Masato Tsukada]
+  authors: [Xingzhen Song, Chun Xie, Qingyu Wang, Kaihang Zhang, Masato Tsukada]
   type: preprint
   venue: arXiv preprint arXiv:2612.39141
   year: 2026
